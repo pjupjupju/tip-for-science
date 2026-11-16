@@ -145,5 +145,8 @@
   "app.questionnaire.innacurate": "다소 부정확함",
   "app.questionnaire.neither": "정확하지도 부정확하지도 않음",
   "app.questionnaire.acurate": "다소 정확함",
-  "app.questionnaire.completelyacurate": "매우 정확함"
+  "app.questionnaire.completelyacurate": "매우 정확함",
+  "app.questionnaire.completed": "모든 설문을 완료하셨습니다. 이제 게임을 계속 플레이하시거나 메인 화면으로 돌아갈 수 있습니다.",
+  "app.questionnaire.finished": "완료되었습니다. 더 이상 하실것이 없습니다!",
+  "app.questionnare.send": "전송"
 }
