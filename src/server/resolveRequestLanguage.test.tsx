@@ -51,6 +51,10 @@ function AppProbe() {
   return <span>{useLanguage().language}:{data.viewer.user.id}</span>;
 }
 
+function LanguageProbe() {
+  return <span>{useLanguage().language}</span>;
+}
+
 beforeEach(() => {
   detect.mockReset();
   detect.mockResolvedValue({ country: 'CZ', language: 'cs' });
@@ -82,14 +86,24 @@ test('guests always run IP detection even with a cookie, on every page request',
     const { client } = createClient(null);
     const context = createContext('tfs_language=pl');
     try {
-      expect(await resolveRequestLanguage(client, context)).toBe('cs');
+      const language = await resolveRequestLanguage(client, context);
+      expect(language).toBe('cs');
       expect(context.response.cookie).toHaveBeenCalledWith('tfs_language', 'cs', expect.any(Object));
+      const html = await renderToStringWithData(
+        <ApolloProvider client={client}>
+          <LanguageProvider serverLanguage={language}><LanguageProbe /></LanguageProvider>
+        </ApolloProvider>
+      );
+      expect(html).toContain('cs');
     } finally {
       client.stop();
     }
   }
   expect(detect).toHaveBeenCalledTimes(2);
-  expect(detect).toHaveBeenCalledWith('127.0.0.1', 'pl');
+  expect(detect).toHaveBeenCalledWith('127.0.0.1', {
+    acceptLanguage: undefined,
+    fallbackLanguage: 'pl',
+  });
 });
 
 test('matching account cookie needs no rewrite and still skips IP detection', async () => {

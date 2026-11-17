@@ -20,7 +20,11 @@ import seMessages from './translations/se.json';
 import skMessages from './translations/sk.json';
 import { useQuery } from '@apollo/client';
 import { AUTH_QUERY } from './gql/authQuery';
-import { DEFAULT_LANGUAGE, getUserLanguage } from './language';
+import {
+  DEFAULT_LANGUAGE,
+  getUserLanguage,
+  SupportedLanguage,
+} from './language';
 
 declare global {
   interface Window {
@@ -30,7 +34,10 @@ declare global {
 
 export { DEFAULT_LANGUAGE } from './language';
 
-const messages = {
+const messages: Record<
+  Exclude<SupportedLanguage, 'en'>,
+  Record<string, string>
+> = {
   ar: arMessages,
   ary: aryMessages,
   bg: bgMessages,
@@ -62,13 +69,13 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const getInitialLanguage = (serverLanguage?: string): string => {
+const getInitialLanguage = (serverLanguage?: string): SupportedLanguage => {
   if (serverLanguage) {
-    return serverLanguage;
+    return getUserLanguage(serverLanguage);
   }
 
   if (typeof window !== 'undefined' && window.__INITIAL_LANGUAGE__) {
-    return window.__INITIAL_LANGUAGE__;
+    return getUserLanguage(window.__INITIAL_LANGUAGE__);
   }
 
   return DEFAULT_LANGUAGE;
@@ -93,7 +100,9 @@ const LanguageProvider = ({
       <IntlProvider
         locale={language}
         defaultLocale={DEFAULT_LANGUAGE}
-        messages={messages[language]}
+        messages={
+          language === DEFAULT_LANGUAGE ? undefined : messages[language]
+        }
       >
         {children}
       </IntlProvider>

@@ -15,7 +15,12 @@ export async function resolveRequestLanguage(
   const cookieLanguage = getLanguageCookie(request.headers.cookie);
   const language = user
     ? getUserLanguage(user.language)
-    : (await detectLanguage(request.ip, cookieLanguage)).language;
+    : (
+        await detectLanguage(request.ip, {
+          acceptLanguage: request.headers['accept-language'],
+          fallbackLanguage: cookieLanguage,
+        })
+      ).language;
 
   if (cookieLanguage !== language) {
     setLanguageCookie(response, language);

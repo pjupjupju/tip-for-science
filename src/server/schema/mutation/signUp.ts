@@ -28,7 +28,9 @@ export async function signUp(
       abortEarly: false,
     });
 
-    const { country, language } = await detectLanguage(context.request.ip);
+    const { country, language } = await detectLanguage(context.request.ip, {
+      acceptLanguage: context.request.headers['accept-language'],
+    });
 
     const newUser = {
       email: email.toLowerCase(),

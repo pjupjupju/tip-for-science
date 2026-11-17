@@ -39,7 +39,9 @@ export async function signIn(
     let language = user.language;
 
     if (!language) {
-      const detected = await detectLanguage(context.request.ip);
+      const detected = await detectLanguage(context.request.ip, {
+        acceptLanguage: context.request.headers['accept-language'],
+      });
       language = detected.language;
 
       await updateUserSettings(

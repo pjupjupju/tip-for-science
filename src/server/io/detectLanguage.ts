@@ -1,21 +1,39 @@
-import { DEFAULT_LANGUAGE } from '../../language';
+import { resolveLanguage } from '../../language';
 import { countries } from './enums';
 
-export async function detectLanguage(ip: string, fallbackLanguage = DEFAULT_LANGUAGE) {
+interface DetectLanguageOptions {
+  acceptLanguage?: string;
+  fallbackLanguage?: string;
+}
+
+export async function detectLanguage(
+  ip: string,
+  { acceptLanguage, fallbackLanguage }: DetectLanguageOptions = {}
+) {
   try {
-    const response = await fetch(`https://api.country.is/${ip}`, {
-      signal: AbortSignal.timeout(3000),
-    });
+    const response = await fetch(
+      `https://api.country.is/${encodeURIComponent(ip)}`,
+      {
+        signal: AbortSignal.timeout(3000),
+      }
+    );
     if (!response.ok) throw new Error('Country lookup failed');
-    const { country } = await response.json();
+    const result = await response.json();
+    const country =
+      typeof result.country === 'string' ? result.country.toUpperCase() : 'N/A';
     const detectedLanguage = countries[country]?.language;
     return {
-      country: country || 'N/A',
-      language: ['cs', 'pl', 'en'].includes(detectedLanguage)
-        ? detectedLanguage
-        : DEFAULT_LANGUAGE,
+      country,
+      language: resolveLanguage(
+        detectedLanguage,
+        acceptLanguage,
+        fallbackLanguage
+      ),
     };
   } catch {
-    return { country: 'N/A', language: fallbackLanguage };
+    return {
+      country: 'N/A',
+      language: resolveLanguage(undefined, acceptLanguage, fallbackLanguage),
+    };
   }
 }

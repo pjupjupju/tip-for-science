@@ -35,7 +35,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   context = {
     user: { id: 'user', language: 'cs' },
-    request: { ip: '127.0.0.1', session: { save: jest.fn(callback => callback()) } },
+    request: { ip: '127.0.0.1', headers: {}, session: { save: jest.fn(callback => callback()) } },
     response: { cookie: jest.fn() },
     runCache: { getRun: jest.fn().mockResolvedValue({ settings: { question: 'source', fact: 'source', unit: '' }, previousTips: [], strategy: {} }) },
   };

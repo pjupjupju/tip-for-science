@@ -86,6 +86,28 @@ type GetLanguagesResponse = {
   getLanguages: LanguageOption[];
 };
 
+const languageFlags = {
+  ar: '🇸🇦',
+  ary: '🇲🇦',
+  bg: '🇧🇬',
+  ceb: '🇵🇭',
+  cs: '🇨🇿',
+  de: '🇩🇪',
+  el: '🇬🇷',
+  en: '🇬🇧',
+  es: '🇪🇸',
+  fr: '🇫🇷',
+  hu: '🇭🇺',
+  id: '🇮🇩',
+  it: '🇮🇹',
+  ja: '🇯🇵',
+  ko: '🇰🇷',
+  nl: '🇳🇱',
+  pl: '🇵🇱',
+  se: '🇸🇪',
+  sk: '🇸🇰',
+};
+
 function LanguageSelector({
   value,
   onChange,
@@ -105,7 +127,7 @@ function LanguageSelector({
       options={options}
       value={selectedOption}
       onChange={(_, option) => onChange(option?.lang)}
-      getOptionLabel={(option) => option.label}
+      getOptionLabel={(option) => `${languageFlags[option.lang] || '🌐'} ${option.label}`}
       isOptionEqualToValue={(option, selected) => option.id === selected.id}
       freeSolo={false}
       disabled={disabled}
