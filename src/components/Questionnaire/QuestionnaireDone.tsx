@@ -111,9 +111,9 @@ const QuestionnaireDone = ({ onFinish, pageNum, pages }) => {
               sx={buttonStyles}
             >
               <FormattedMessage
-                id="app.questionnaire.button.home"
+                id="app.home"
                 defaultMessage="Home"
-                description="Questionnaire go to main page button"
+                description="Home button"
               />
             </Button>
             <Button
@@ -123,9 +123,9 @@ const QuestionnaireDone = ({ onFinish, pageNum, pages }) => {
               sx={buttonStyles}
             >
               <FormattedMessage
-                id="app.questionnaire.button.play"
+                id="app.home.menu.play"
                 defaultMessage="Play"
-                description="Questionnaire play next question button"
+                description="Play button"
               />
             </Button>
           </Stack>
