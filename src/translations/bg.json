@@ -148,5 +148,6 @@
   "app.questionnaire.completelyacurate": "Много точно",
   "app.questionnaire.completed": "Отговорихте на всички въпроси. Можете да продължите да играете игратa или да се върнете към главното меню.",
   "app.questionnaire.finished": "Готово, няма нищо повече за правене!",
-  "app.questionnare.send": "Прати"
+  "app.questionnare.send": "Прати",
+  "app.questionnare.questionnare": "Въпросник"
 }

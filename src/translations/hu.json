@@ -117,7 +117,7 @@
   "app.tutorial.slide.points": "pontot kapnál.",
   "app.tutorial.slide.evolution": "Ez a játék az evolúciót modellezi.",
   "app.tutorial.slide.population": "A te tippjeid és a többi játékos tippjei alkotják a populációt. Ezen belül az egyes tippek a túlélésért küzdenek, partnereket keresnek és szaporodnak.",
-  "app.tutorial.slide.survive": "A játék során a \"\"túlélőket\"\" megmutathatjuk neked a korábbi tippek között.",
+  "app.tutorial.slide.survive": "A játék során a \"túlélőket\" megmutathatjuk neked a korábbi tippek között.",
   "app.tutorial.slide.shown": "És a te tippjeidet is láthatják majd mások.",
   "app.tutorial.slide.notshown": "...de olyan is lesz, amikor egyáltalán nem mutatunk korábbi tippeket segítségként.",
   "app.tutorial.slide.indispensable": "Ebben a játékban te vagy az átörökítés nélkülözhetetlen hajtóereje!",
@@ -125,7 +125,7 @@
   "app.tutorial.slide.previousp": "Itt rendelkezésedre áll pár korábbi tipp segítségként:",
   "app.tutorial.slide.meter": "m",
   "app.tutorial.slide.metersq": "méter?",
-  "app.tutorial.slide.ffwash": "A Washington szobor feje {correct} méter magas. Az eredeti tervek szerint a szobrok az amerikai Nyugat meghatározó alakjait ábrázolták volna, beleértve az őslakos indiánokat is. Végül azonban úgy döntöttek, hogy inkább az elnököket ábrázolják, hogy a műalkotás „tágabb értelmet\"\" nyerjen.",
+  "app.tutorial.slide.ffwash": "A Washington szobor feje {correct} méter magas. Az eredeti tervek szerint a szobrok az amerikai Nyugat meghatározó alakjait ábrázolták volna, beleértve az őslakos indiánokat is. Végül azonban úgy döntöttek, hogy inkább az elnököket ábrázolják, hogy a műalkotás „tágabb értelmet nyerjen.",
   "app.tutorial.slide.inheritance": "Kihasználjuk a kulturális örökségünket.",
   "app.tutorial.slide.perfected": "Már szinte tökélyre fejlesztettük az információk társas átadását.",
   "app.tutorial.slide.poets": "Tanulunk egymástól - alkotunk, építünk, festünk, verseket írunk -, merítve a múlt festőinek, feltalálóinak, tudósainak és költőinek ötleteiből.",
@@ -148,6 +148,6 @@
   "app.questionnaire.completelyacurate": "Nagyon jellemző",
   "app.questionnaire.completed": "A kérdőív összes kérdését megválaszoltad. Most folytathatod a játékot, vagy visszatérhetsz a főképernyőre.",
   "app.questionnaire.finished": "Kész, itt nincs egyéb teendőd.",
-  "app.questionnare.send": "Küldés"
+  "app.questionnare.send": "Küldés",
+  "app.questionnare.questionnare": "Kérdőív"
 }
-
