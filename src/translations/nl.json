@@ -15,7 +15,7 @@
   "score.high.1": "Goed gedaan!",
   "score.high.2": "Lekker bezig!",
   "score.high.3": "Knap geschat!",
-  "score.high.4": "Goed gespeeld!",
+  "score.high.4": "Goed gedaan!",
   "score.top.0": "Wat een topper!",
   "score.top.1": "Je speelt toch niet vals, hè?",
   "score.top.2": "Niet te geloven!",
@@ -138,9 +138,10 @@
   "app.questionnaire.innacurate": "Enigszins onjuist",
   "app.questionnaire.neither": "Juist noch onjuist",
   "app.questionnaire.acurate": "Enigszins juist",
-  "app.questionnaire.completelyacurate": "Enigszins juist",
+  "app.questionnaire.completelyacurate": "Zeer juist",
   "app.questionnaire.completed": "Je hebt alle vragen van de vragenlijst ingevuld. Je kunt nu verder spelen of teruggaan naar het hoofdscherm.",
   "app.questionnaire.finished": "Klaar! Hier is verder niets meer te doen.",
   "app.questionnaire.send": "Verzenden",
+  "app.questionnaire.questionnaire": "Vragenlijst",
   "app.settings.menu.language": "Taal"
 }
