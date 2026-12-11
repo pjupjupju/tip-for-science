@@ -12,22 +12,28 @@ import elephant from './../../assets/elephantTutF.jpg';
 import jupiter from './../../assets/jupiterTutF.jpg';
 
 const imageStyles = {
-  width: ['calc(15vh)', 'calc(20vh)'],
-  height: ['calc(15vh)', 'calc(20vh)'],
+  width: { xs: 'clamp(56px, 15svh, 96px)', sm: 'min(20svh, 140px)' },
+  aspectRatio: '1',
+  objectFit: 'cover',
   borderRadius: '50%',
   flexShrink: 0,
 };
+
+const exampleTextStyles = {
+  fontSize: { xs: 16, sm: 20, md: 24 },
+  color: 'text.secondary',
+  textAlign: 'center',
+  px: { xs: 1, sm: 2 },
+};
+
+const headingFontSizes = { xs: 16, sm: 20, md: 24 };
 
 const Slide1 = ({ handleNextStep }: SlideProps) => {
   return (
     <Container>
       <TutorialHeader centerVertically={false}>
         <Typography
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          fontSize={headingFontSizes}
           color="text.secondary"
           textAlign="center"
           fontWeight="bold"
@@ -42,20 +48,10 @@ const Slide1 = ({ handleNextStep }: SlideProps) => {
         </Typography>
       </TutorialHeader>
 
-      <Box display="flex" flexDirection="column" pt={3} pb={4}>
+      <Box className="tutorial-examples" display="flex" flexDirection="column" gap={2} py={2}>
         <Box display="flex" justifyContent="center" alignItems="center">
           <Box component="img" src={elephant} alt="elephant" sx={imageStyles} />
-          <Typography
-            fontSize={{
-              xs: 16,
-              sm: 20,
-              md: 24,
-            }}
-            color="text.secondary"
-            textAlign="center"
-            mb={2}
-            p={2}
-          >
+          <Typography sx={exampleTextStyles}>
             <FormattedMessage
               id="app.tutorial.slide.eleph"
               defaultMessage="...to find out the weight of the heaviest elephant ever recorded in the annals of history?"
@@ -64,17 +60,7 @@ const Slide1 = ({ handleNextStep }: SlideProps) => {
           </Typography>
         </Box>
         <Box display="flex" justifyContent="center" alignItems="center">
-          <Typography
-            fontSize={{
-              xs: 16,
-              sm: 20,
-              md: 24,
-            }}
-            color="text.secondary"
-            textAlign="center"
-            mb={4}
-            p={4}
-          >
+          <Typography sx={exampleTextStyles}>
             <FormattedMessage
               id="app.tutorial.slide.wash"
               defaultMessage="...about the monumental size of George Washington's head at Mount Rushmore?"
@@ -91,17 +77,7 @@ const Slide1 = ({ handleNextStep }: SlideProps) => {
 
         <Box display="flex" justifyContent="center" alignItems="center">
           <Box component="img" src={jupiter} alt="jupiter" sx={imageStyles} />
-          <Typography
-            fontSize={{
-              xs: 16,
-              sm: 20,
-              md: 24,
-            }}
-            color="text.secondary"
-            textAlign="center"
-            mb={2}
-            p={2}
-          >
+          <Typography sx={exampleTextStyles}>
             <FormattedMessage
               id="app.tutorial.slide.jupiter1"
               defaultMessage="...how swiftly does Jupiter race across the space?"
@@ -110,7 +86,7 @@ const Slide1 = ({ handleNextStep }: SlideProps) => {
           </Typography>
         </Box>
       </Box>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

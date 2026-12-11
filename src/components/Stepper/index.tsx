@@ -5,12 +5,11 @@ import { CommonTutorialProps } from '../TutorialSlide';
 
 const dotStyles = {
   padding: 0,
-  width: '14px',
-  height: '14px',
+  width: { xs: '12px', sm: '14px' },
+  height: { xs: '12px', sm: '14px' },
   backgroundColor: 'white',
   border: 'none',
   borderRadius: '50%',
-  margin: '0 3px',
   display: 'inline-block',
 };
 
@@ -20,6 +19,8 @@ const activeDotStyles = {
   transformOrigin: 'center',
   backgroundColor: 'dimmed.main',
 };
+
+const stepGap = { xs: 0.75, sm: 1 };
 
 const Dot = ({ isActive }: { isActive: boolean }) => (
   <Box component="li" sx={isActive ? activeDotStyles : dotStyles} />
@@ -31,7 +32,13 @@ export const Stepper = ({
 }: Pick<CommonTutorialProps, 'step' | 'length'>) => {
   const items = new Array(length).fill(0);
   return (
-    <Stack direction="row" spacing={1} justifyContent="center" my={1} p={0.5}>
+    <Stack
+      direction="row"
+      gap={stepGap}
+      justifyContent="center"
+      my={1}
+      p={0.5}
+    >
       {items.map((_, index) => (
         <Dot key={`dot-index-${index}`} isActive={step === index} />
       ))}

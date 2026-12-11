@@ -14,6 +14,9 @@ import ScoreMessage from '../ScoreMessage';
 
 const imageStyle = getTutorialImageStyle(elephant);
 
+const headingFontSizes = { xs: 24, sm: 28, md: 32 };
+const detailFontSizes = { xs: 16, sm: 20, md: 24 };
+
 const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
   const intl = useIntl();
   const unit = intl.formatMessage({
@@ -26,14 +29,10 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
     10886
   );
   return (
-    <Container>
+    <Container className="tutorial-story tutorial-elephant-result">
       <TutorialHeader>
         <Typography
-          fontSize={{
-            xs: 24,
-            sm: 28,
-            md: 32,
-          }}
+          fontSize={headingFontSizes}
           color="accent.main"
           textAlign="center"
           p={2}
@@ -43,11 +42,7 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
           <Typography
             component="span"
             color="text.secondary"
-            fontSize={{
-              xs: 24,
-              sm: 28,
-              md: 32,
-            }}
+            fontSize={headingFontSizes}
           >
             {questionScore === 0 && <ScoreMessage question="Slide4" scoreType="score.zero" />}
             {questionScore !== null &&
@@ -62,13 +57,10 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
           </Typography>
         </Typography>
       </TutorialHeader>
-      <Box sx={imageStyle} />
+      <Box className="tutorial-image" sx={imageStyle} />
       <Typography
-        fontSize={{
-          xs: 16,
-          sm: 20,
-          md: 24,
-        }}
+        className="tutorial-copy"
+        fontSize={detailFontSizes}
         color="text.secondary"
         textAlign="center"
         py={4}
@@ -82,11 +74,7 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
         <Typography
           component="span"
           color="white"
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          fontSize={detailFontSizes}
         >
           10 886
         </Typography>{' '}
@@ -96,7 +84,7 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
           description="Tut4 withers"
         />
       </Typography>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

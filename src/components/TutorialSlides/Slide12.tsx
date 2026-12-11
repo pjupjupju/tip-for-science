@@ -21,7 +21,7 @@ using only group intelligence."
           />
         </Typography>
       </Box>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

@@ -11,7 +11,7 @@ import { tutorialText } from './styles';
 const Slide11 = ({ handleNextStep }: SlideProps) => {
   return (
     <Container>
-      <Box p="4" my="auto">
+      <Box className="tutorial-paragraphs" p="4" my="auto">
         <Typography
           sx={tutorialText}
           mb={4}
@@ -45,7 +45,7 @@ const Slide11 = ({ handleNextStep }: SlideProps) => {
           />
         </Typography>
       </Box>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

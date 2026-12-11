@@ -129,50 +129,21 @@ const Questionnaire = ({
   return (
     <Box sx={mediumBPadding}>
       <Box sx={headerStyles}>
-        <Typography variant="h6" mb={1} color="#FFFFFF">
-          <FormattedMessage
-            id="app.questionnaire.questionnaire"
-            defaultMessage="Questionnaire"
-            description="Questionnaire"
-          />
-        </Typography>
-
         <Stack
           direction="row"
           justifyContent="space-between"
-          alignItems="flex-start"
+          alignItems="baseline"
           gap={2}
-          my={2}
+          mb={2}
         >
-          <Stack direction="column" gap={2} mb={1}>
-            {pageNum === 1 ? (
-              <>
-                <Typography component="p" variant="body2" color="#FFFFFF">
-                  <FormattedMessage
-                    id="app.questionnaire.header.pause"
-                    defaultMessage="Now there will be a short break. But don’t worry—after completing this short personality questionnaire, a few more guessing questions will be waiting for you."
-                    description="Short pause"
-                  />
-                </Typography>
-                <Typography component="p" variant="body2" color="#FFFFFF">
-                  <FormattedMessage
-                    id="app.questionnaire.header.explanation"
-                    defaultMessage="Below are statements describing different ways of thinking, feeling, and behaving. For each statement, indicate to what extent it generally applies to you. This is not about how you feel right now, but what you are usually like."
-                    description="Explanation"
-                  />
-                </Typography>
-              </>
-            ) : (
-              <Typography component="p" variant="body2" color="#FFFFFF">
-                <FormattedMessage
-                  id="app.questionnaire.header.instruction"
-                  defaultMessage="Indicate to what extent each statement generally applies to you."
-                  description="Instruction"
-                />
-              </Typography>
-            )}
-          </Stack>
-          <Typography variant="body2" color="#FFFFFF" mb={1} flexShrink={0}>
+          <Typography variant="h6" color="#FFFFFF">
+            <FormattedMessage
+              id="app.questionnaire.questionnaire"
+              defaultMessage="Questionnaire"
+              description="Questionnaire"
+            />
+          </Typography>
+          <Typography variant="body2" color="#FFFFFF" align="right">
             <FormattedMessage
               id="app.questionnaire.page"
               defaultMessage="Page"
@@ -180,6 +151,35 @@ const Questionnaire = ({
             />{' '}
             <b>{pageNum}</b> / <b>{pages}</b>
           </Typography>
+        </Stack>
+
+        <Stack gap={2} mb={2}>
+          {pageNum === 1 ? (
+            <>
+              <Typography component="p" variant="body2" color="#FFFFFF">
+                <FormattedMessage
+                  id="app.questionnaire.header.pause"
+                  defaultMessage="Now there will be a short break. But don’t worry—after completing this short personality questionnaire, a few more guessing questions will be waiting for you."
+                  description="Short pause"
+                />
+              </Typography>
+              <Typography component="p" variant="body2" color="#FFFFFF">
+                <FormattedMessage
+                  id="app.questionnaire.header.explanation"
+                  defaultMessage="Below are statements describing different ways of thinking, feeling, and behaving. For each statement, indicate to what extent it generally applies to you. This is not about how you feel right now, but what you are usually like."
+                  description="Explanation"
+                />
+              </Typography>
+            </>
+          ) : (
+            <Typography component="p" variant="body2" color="#FFFFFF">
+              <FormattedMessage
+                id="app.questionnaire.header.instruction"
+                defaultMessage="Indicate to what extent each statement generally applies to you."
+                description="Instruction"
+              />
+            </Typography>
+          )}
         </Stack>
 
         {showValidation && (

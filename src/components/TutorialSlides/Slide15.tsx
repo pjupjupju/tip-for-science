@@ -21,6 +21,21 @@ const mainTextStyles = {
   fontSize: { xs: 12, sm: 16, md: 20 },
 };
 
+const creditValues = { lineBreak: <br /> };
+const logoStyles = {
+  maxWidth: '100%',
+  maxHeight: 'min(350px, 50svh)',
+  width: 'auto',
+  objectFit: 'contain',
+  boxSizing: 'border-box',
+  alignSelf: 'center',
+  px: { xs: 4, md: 6 },
+  py: 3,
+};
+const actionButtonStyles = {
+  flex: 3,
+};
+
 const Slide15 = () => {
   const { loading, data } = useQuery(AUTH_QUERY, {
     fetchPolicy: 'cache-first',
@@ -38,7 +53,7 @@ const Slide15 = () => {
   };
 
   return (
-    <Container>
+    <Container className="tutorial-story">
       <TutorialHeader>
         <Typography sx={headerTextStyles}>
           <FormattedMessage
@@ -50,30 +65,25 @@ const Slide15 = () => {
       </TutorialHeader>
 
       <Box
+        className="tutorial-image"
         component="img"
         src={logo}
         alt="logo"
-        sx={{
-          minHeight: '210px',
-          maxHeight: '350px',
-          width: 'auto',
-          alignSelf: 'center',
-          px: { xs: 4, md: 6 },
-          py: 3,
-        }}
+        sx={logoStyles}
       />
 
-      <Typography sx={mainTextStyles}>
+      <Typography className="tutorial-copy" sx={mainTextStyles}>
         <FormattedMessage
           id="app.tutorial.slide.byeb"
           defaultMessage="Tip for Science was created by evolutionary biologists {lineBreak}
             from Charles University."
           description="Tut15 by EB"
-          values={{ lineBreak: <br /> }}
+          values={creditValues}
         />
       </Typography>
 
       <Stack
+        className="tutorial-actions"
         direction="row"
         spacing={2}
         width="100%"
@@ -89,7 +99,7 @@ const Slide15 = () => {
           <Button
             onClick={handleClickPlay}
             variant="contained"
-            sx={{ flex: 3 }}
+            sx={actionButtonStyles}
           >
             <FormattedMessage
               id="app.home.menu.play"
@@ -103,7 +113,7 @@ const Slide15 = () => {
           <Button
             onClick={handleClickSignUp}
             variant="contained"
-            sx={{ flex: 3 }}
+            sx={actionButtonStyles}
           >
             <FormattedMessage
               id="app.tutorial.slide.signin"

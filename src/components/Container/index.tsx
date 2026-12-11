@@ -4,6 +4,7 @@ import Stack from '@mui/material/Stack';
 
 export interface ContainerProps {
   children: ReactNode;
+  className?: string;
   isRelative?: boolean;
   noPadding?: boolean;
 }
@@ -27,8 +28,13 @@ const stackStyles = {
   height: '100%',
 };
 
-const Container = ({ children, isRelative = false, noPadding = false }: ContainerProps) => (
-  <BaseContainer maxWidth="md" sx={getStyles(isRelative, noPadding)}>
+const Container = ({
+  children,
+  className,
+  isRelative = false,
+  noPadding = false,
+}: ContainerProps) => (
+  <BaseContainer className={className} maxWidth="md" sx={getStyles(isRelative, noPadding)}>
     <Stack p={0} sx={stackStyles}>
       {children}
     </Stack>

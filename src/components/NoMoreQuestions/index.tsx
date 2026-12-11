@@ -5,10 +5,14 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import { Container } from '..';
+import '../gameLayout.css';
 
 interface NoMoreQuestionsProps {
   score: Number;
 }
+
+const homeStyles = { flex: 2, mr: 1, backgroundColor: '#414141' };
+const accountStyles = { flex: 2 };
 
 const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
   const navigate = useNavigate();
@@ -20,7 +24,7 @@ const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
   };
 
   return (
-    <Container>
+    <Container className="game-viewport game-end">
       <Box
         p={3}
         display="flex"
@@ -29,6 +33,7 @@ const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
         justifyContent="center"
         width="100%"
         height="100%"
+        boxSizing="border-box"
       >
         <Typography
           fontSize={24}
@@ -59,6 +64,7 @@ const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
         </Typography>
 
         <Typography
+          className="game-end-message"
           fontWeight={500}
           textAlign="center"
           my={5}
@@ -76,10 +82,10 @@ const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
             description="Account email settings"
           />{' '}
         </Typography>
-        <Box display="flex" justifyContent="space-between" width="100%" mt={6}>
+        <Box className="game-end-actions" display="flex" justifyContent="space-between" width="100%" mt={6}>
           <Button
             onClick={handleClickHome}
-            sx={{ flex: 2, mr: 1, backgroundColor: '#414141' }}
+            sx={homeStyles}
             variant="contained"
           >
             <FormattedMessage
@@ -90,7 +96,7 @@ const NoMoreQuestions = ({ score }: NoMoreQuestionsProps) => {
           </Button>
           <Button
             onClick={handleClickAccount}
-            sx={{ flex: 2 }}
+            sx={accountStyles}
             color="primary"
             variant="contained"
           >

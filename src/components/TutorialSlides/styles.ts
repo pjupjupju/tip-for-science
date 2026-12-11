@@ -8,4 +8,11 @@ const tutorialText = {
   color: 'text.secondary',
 };
 
-export { tutorialText };
+const tutorialQuestionImage = {
+  maxWidth: '100%',
+  maxHeight: { xs: '40svh', md: 'none' },
+  alignSelf: 'center',
+  objectFit: 'contain',
+};
+
+export { tutorialText, tutorialQuestionImage };

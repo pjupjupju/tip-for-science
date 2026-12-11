@@ -10,18 +10,17 @@ import { HomeButton } from './HomeButton';
 import { NextButton } from './NextButton';
 import { FormattedMessage } from 'react-intl';
 
+const headingFontSizes = { xs: 24, sm: 28, md: 32 };
+const detailFontSizes = { xs: 16, sm: 20, md: 24 };
+
 const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
   const correctAnswer = 11000;
   const previousTips = [8300, 9500, 15000];
   return (
-    <Container>
+    <Container className="tutorial-score">
       <TutorialHeader>
         <Typography
-          fontSize={{
-            xs: 24,
-            sm: 28,
-            md: 32,
-          }}
+          fontSize={headingFontSizes}
           color="text.secondary"
           textAlign="center"
           p={3}
@@ -44,7 +43,7 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
           />
         </Typography>
       </TutorialHeader>
-      <Box width="100%" height="200px">
+      <Box className="game-chart">
         {typeof currentTip !== 'undefined' && (
           <ScoreChart
             currentTip={currentTip}
@@ -54,11 +53,8 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
         )}
       </Box>
       <Typography
-        fontSize={{
-          xs: 16,
-          sm: 20,
-          md: 24,
-        }}
+        className="tutorial-copy"
+        fontSize={detailFontSizes}
         color="text.secondary"
         textAlign="center"
         py={4}
@@ -72,11 +68,7 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
         <Typography
           component="span"
           color="accent.main"
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          fontSize={detailFontSizes}
         >
           <FormattedMessage
             id="app.tutorial.slide.answer"
@@ -88,11 +80,7 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
         <Typography
           component="span"
           color="primary.main"
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          fontSize={detailFontSizes}
         >
           <FormattedMessage
             id="app.tutorial.slide.prevtips"
@@ -108,12 +96,8 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
         {' '}
         <Typography
           component="span"
-          sx={{ color: 'white' }}
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          color="white"
+          fontSize={detailFontSizes}
         >
           <FormattedMessage
             id="app.tutorial.slide.correct"
@@ -122,7 +106,7 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
           />
         </Typography>
       </Typography>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

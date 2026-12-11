@@ -1,9 +1,7 @@
-import React, { KeyboardEvent, useRef, useState } from 'react';
-import { FormattedMessage, useIntl } from 'react-intl';
+import React, { KeyboardEvent, useRef } from 'react';
+import { FormattedMessage } from 'react-intl';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import InputLabel from '@mui/material/InputLabel';
-import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
@@ -11,11 +9,12 @@ import { TooCloseDialog } from './TooCloseDialog';
 import { GameOverScreen } from './GameOverScreen';
 import { PreviousTips } from './PreviousTips';
 import { Container, containerXpadding } from '../Container';
-import { SubmitButton } from '../SubmitButton';
+import { TipInputRow } from '../TipInputRow';
 import { ScoreChart } from '../ScoreChart';
 import { getScore } from '../../helpers';
 import { FunFact } from './FunFact';
 import ScoreMessage from '../ScoreMessage';
+import '../gameLayout.css';
 
 export interface Settings {
   question: string;
@@ -44,50 +43,24 @@ const actionsContainerStyles = {
   marginBottom: { xs: 0, sm: 0, md: 4 },
 };
 
-const questionFontSizes = { xs: 18, sm: 24, md: 28 };
+const questionStyles = {
+  fontSize: { xs: 18, sm: 24, md: 28 },
+  p: { xs: 2, md: 3 },
+  '@media (max-width: 899px) and (max-height: 480px)': { fontSize: 18 },
+};
 const scoreMessageFontSizes = { xs: 18, sm: 18, md: 22 };
 
 const imageStyles = {
   maxWidth: '100%',
+  maxHeight: { xs: '40svh', md: 'none' },
   alignSelf: 'center',
   objectFit: 'contain',
+  '@media (max-width: 899px) and (max-height: 480px)': { maxHeight: '30svh' },
 };
 
 const scoreStyles = {
   fontSize: { xs: 18, sm: 20, md: 24 },
   p: { xs: 1, sm: 2, md: 3 },
-};
-
-const inputStyles = {
-  color: 'white',
-  flex: 1,
-  minWidth: '120px',
-  borderRadius: 0,
-  input: {
-    padding: '8px 12px',
-    height: '23px',
-    color: 'white',
-    '&::placeholder': {
-      color: 'white',
-      opacity: 0.8,
-    },
-  },
-  '& .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white',
-  },
-  '&:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white',
-  },
-  '&.Mui-focused': {
-    boxShadow: 'none',
-  },
-};
-
-const labelStyles = {
-  flexGrow: 0,
-  flexShrink: 0,
-  width: 'auto',
-  color: 'white',
 };
 
 const homeButtonStyles = {
@@ -118,12 +91,6 @@ const Game = ({
   score,
 }: GameProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const intl = useIntl();
-  const placeholder = intl.formatMessage({
-    id: 'app.yourtip',
-    defaultMessage: 'your tip',
-    description: 'Yourtip placeholder',
-  });
 
   const questionScore =
     typeof currentTip !== 'undefined'
@@ -195,9 +162,17 @@ const Game = ({
   };
 
   return !isSubmitted ? (
-    <Container noPadding>
-      <Stack width="100%" gap={1} px={containerXpadding} boxSizing="border-box">
+    <Container className="game-viewport" noPadding>
+      <Stack
+        className="game-question"
+        width="100%"
+        height="100%"
+        gap={1}
+        px={containerXpadding}
+        boxSizing="border-box"
+      >
         <Stack
+          className="game-question-heading"
           minHeight={60}
           width="100%"
           justifyContent="center"
@@ -206,53 +181,31 @@ const Game = ({
           flexGrow={0}
         >
           <Typography
-            fontSize={questionFontSizes}
+            sx={questionStyles}
             fontWeight="bold"
             color="text.secondary"
             textAlign="center"
-            p={3}
           >
             {question}
           </Typography>
         </Stack>
         <Box
           component="img"
+          className="game-image"
           src={image}
           alt={`Question: ${question}, image.`}
           sx={imageStyles}
         />
-        <PreviousTips previousTips={previousTips} unit={unit} />
-        <Stack
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-          p={2}
-          gap={2}
-        >
-          <InputLabel htmlFor="tip" sx={labelStyles}>
-            <FormattedMessage
-              id="app.tip"
-              defaultMessage="tip:"
-              description="Tip"
-            />
-          </InputLabel>
-          <OutlinedInput
-            id="tip"
-            name="tip"
-            type="number"
+        <Stack className="game-answer" gap={1}>
+          <PreviousTips previousTips={previousTips} unit={unit} />
+          <TipInputRow
             inputRef={inputRef}
             onKeyDown={handleKeyDown}
-            placeholder={placeholder}
-            sx={inputStyles}
-            autoFocus
+            onSubmit={handleClickSubmit}
+            unit={unit}
+            timeLimit={timeLimit}
           />
-          {!!unit && unit !== '' && (
-            <Typography color="white" ml={-1} mr={2}>
-              {unit}
-            </Typography>
-          )}
-          <SubmitButton onClick={handleClickSubmit} timeLimit={timeLimit} />
-        </Stack>{' '}
+        </Stack>
       </Stack>
       {isKnewItDialogOpen && (
         <TooCloseDialog
@@ -262,8 +215,9 @@ const Game = ({
       )}
     </Container>
   ) : (
-    <Container noPadding>
+    <Container className="game-viewport" noPadding>
       <Stack
+        className="game-result"
         justifyContent="center"
         alignItems="center"
         direction="column"
@@ -275,6 +229,7 @@ const Game = ({
         boxSizing="border-box"
       >
         <Stack
+          className="game-result-heading"
           minHeight={60}
           width="100%"
           justifyContent="center"
@@ -296,13 +251,17 @@ const Game = ({
             {score.toFixed(2)}
           </Typography>
         </Stack>
-        <Box
-          component="img"
-          src={image}
-          alt={`Question: ${question}, image.`}
-          sx={imageStyles}
-        />
+        <Box className="game-result-image">
+          <Box
+            component="img"
+            className="game-image"
+            src={image}
+            alt={`Question: ${question}, image.`}
+            sx={imageStyles}
+          />
+        </Box>
         <Stack
+          className="game-result-details"
           justifyContent="center"
           alignItems="center"
           direction="column"
@@ -312,7 +271,7 @@ const Game = ({
         >
           {typeof currentTip !== 'undefined' ? (
             <>
-              <Box width="100%" height="200px">
+              <Box className="game-chart">
                 <ScoreChart
                   currentTip={currentTip}
                   correctAnswer={correctAnswer}
@@ -320,6 +279,7 @@ const Game = ({
                 />
               </Box>
               <Stack
+                className="game-result-text"
                 justifyContent="center"
                 alignItems="center"
                 direction="column"
@@ -327,6 +287,7 @@ const Game = ({
                 flexShrink={1}
               >
                 <Typography
+                  className="game-score-message"
                   textAlign="center"
                   color="expressive"
                   fontSize={scoreMessageFontSizes}
@@ -363,6 +324,7 @@ const Game = ({
         </Stack>
       </Stack>
       <Stack
+        className="game-result-actions"
         gap={1}
         direction="row"
         justifyContent="space-between"

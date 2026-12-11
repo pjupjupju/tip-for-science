@@ -1,6 +1,7 @@
 const getTutorialImageStyle = (imagePath: string) => ({
   flexShrink: 1,
   flexGrow: 1,
+  minHeight: 'min(25svh, 150px)',
   backgroundImage: `url(${imagePath})`,
   backgroundSize: 'contain',
   backgroundPosition: 'center',

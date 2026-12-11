@@ -36,23 +36,21 @@ const QuestionnaireDone = ({ onFinish, pageNum, pages }) => {
   return (
     <Stack sx={mainStackStyles}>
       <Box sx={staticHeaderStyles} flexShrink={0} flexGrow={0}>
-        <Typography variant="h6" mb={1} color="#FFFFFF">
-          <FormattedMessage
-            id="app.questionnaire.questionnaire"
-            defaultMessage="Questionnaire"
-            description="Questionnaire"
-          />
-        </Typography>
-
-        <Stack direction="row" justifyContent="space-between" alignItems="top">
-          <Typography variant="body2" color="#FFFFFF" mb={1}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="baseline"
+          gap={2}
+          mb={1}
+        >
+          <Typography variant="h6" color="#FFFFFF">
             <FormattedMessage
-              id="app.questionnaire.finished"
-              defaultMessage="Done, there is nothing more here 🎉!"
-              description="Finished"
-            />{' '}
+              id="app.questionnaire.questionnaire"
+              defaultMessage="Questionnaire"
+              description="Questionnaire"
+            />
           </Typography>
-          <Typography variant="body2" color="#FFFFFF" mb={1} minWidth="90px">
+          <Typography variant="body2" color="#FFFFFF" align="right">
             <FormattedMessage
               id="app.questionnaire.page"
               defaultMessage="Page"
@@ -61,6 +59,14 @@ const QuestionnaireDone = ({ onFinish, pageNum, pages }) => {
             <b>{pageNum}</b> / <b>{pages}</b>
           </Typography>
         </Stack>
+
+        <Typography variant="body2" color="#FFFFFF" mb={1}>
+          <FormattedMessage
+            id="app.questionnaire.finished"
+            defaultMessage="Done, there is nothing more here 🎉!"
+            description="Finished"
+          />
+        </Typography>
 
         <LinearProgress
           variant="determinate"

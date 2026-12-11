@@ -4,7 +4,7 @@ export const mediumBMargin = { mb: 2 };
 export const mediumBPadding = { pb: 2 };
 export const mediumTMargin = { mt: 2 };
 export const headerStyles = {
-  position: 'sticky',
+  position: { xs: 'static', sm: 'sticky' },
   zIndex: 1,
   top: 0,
   backgroundColor: '#161616',

@@ -6,18 +6,22 @@ interface TutorialHeaderProps {
   children: ReactNode;
 }
 
+const headerStyles = {
+  display: 'flex',
+  minHeight: '80px',
+  width: '100%',
+  justifyContent: 'center',
+};
+
+const centeredHeaderStyles = { ...headerStyles, alignItems: 'center' };
+
 const TutorialHeader = ({
   children,
   centerVertically = true,
 }: TutorialHeaderProps) => (
   <Box
-    sx={{
-      display: 'flex',
-      minHeight: '80px',
-      width: '100%',
-      justifyContent: 'center',
-      ...(centerVertically && { alignItems: 'center' }),
-    }}
+    className="tutorial-heading"
+    sx={centerVertically ? centeredHeaderStyles : headerStyles}
   >
     {children}
   </Box>

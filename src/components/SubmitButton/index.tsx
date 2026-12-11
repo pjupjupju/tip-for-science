@@ -2,13 +2,19 @@ import React from 'react';
 import { animated, useSpring } from '@react-spring/web';
 import Button, { ButtonProps } from '@mui/material/Button';
 import Box from '@mui/material/Box';
-import { FormattedMessage } from 'react-intl';
+import { defineMessage, FormattedMessage, useIntl } from 'react-intl';
+
+const submitMessage = defineMessage({
+  id: 'app.submitbutton',
+  defaultMessage: 'Submit',
+  description: 'Submitbutton',
+});
 
 const Circle = ({ value }: { value: number }) => (
   <Box
     sx={{
-      width: '40px',
-      height: '40px',
+      width: '32px',
+      height: '32px',
       borderRadius: '50%',
       background: `conic-gradient(#000 0 ${value}%, transparent 0 100%)`,
     }}
@@ -18,6 +24,7 @@ const Circle = ({ value }: { value: number }) => (
 const AnimatedCircle = animated(Circle);
 
 const AnimatedButton = ({ timeLimit, ...rest }: { timeLimit: number }) => {
+  const intl = useIntl();
   const { value } = useSpring({
     from: { value: 1 },
     to: { value: 100 },
@@ -25,7 +32,7 @@ const AnimatedButton = ({ timeLimit, ...rest }: { timeLimit: number }) => {
   });
 
   return (
-    <Button {...rest}>
+    <Button aria-label={intl.formatMessage(submitMessage)} {...rest}>
       <AnimatedCircle value={value} />
     </Button>
   );
@@ -35,15 +42,11 @@ const SubmitButton = ({
   timeLimit,
   ...rest
 }: ButtonProps & { timeLimit?: number }) =>
-  typeof timeLimit !== 'undefined' ? (
+  timeLimit > 0 ? (
     <AnimatedButton variant="contained" {...rest} timeLimit={timeLimit} />
   ) : (
     <Button variant="contained" {...rest}>
-      <FormattedMessage
-        id="app.submitbutton"
-        defaultMessage="Submit"
-        description="Submitbutton"
-      />
+      <FormattedMessage {...submitMessage} />
     </Button>
   );
 

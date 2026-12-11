@@ -18,6 +18,8 @@ import { tutorialText } from './styles';
 
 const imageStyle = getTutorialImageStyle(washington);
 
+const headingFontSizes = { xs: 20, sm: 24, md: 28 };
+
 const Slide10 = ({ handleNextStep, currentTip }: SlideProps) => {
   const intl = useIntl();
   const fact = intl.formatMessage({
@@ -32,14 +34,10 @@ const Slide10 = ({ handleNextStep, currentTip }: SlideProps) => {
     18.29
   );
   return (
-    <Container>
+    <Container className="tutorial-result">
       <TutorialHeader>
         <Typography
-          fontSize={{
-            xs: 20,
-            sm: 24,
-            md: 28,
-          }}
+          fontSize={headingFontSizes}
           color="accent.main"
           textAlign="center"
           p={3}
@@ -73,20 +71,22 @@ const Slide10 = ({ handleNextStep, currentTip }: SlideProps) => {
           </Typography>
         </Typography>
       </TutorialHeader>
-      <Box sx={imageStyle} />
-      <Box width="100%" height="200px">
-        {typeof currentTip !== 'undefined' && (
-          <ScoreChart
-            currentTip={currentTip}
-            correctAnswer={correctAnswer}
-            previousTips={previousTips}
-          />
-        )}
-      </Box>
-      <Box px={2}>
+      <div className="tutorial-result-visuals">
+        <Box className="tutorial-image" sx={imageStyle} />
+        <Box className="game-chart">
+          {typeof currentTip !== 'undefined' && (
+            <ScoreChart
+              currentTip={currentTip}
+              correctAnswer={correctAnswer}
+              previousTips={previousTips}
+            />
+          )}
+        </Box>
+      </div>
+      <Box className="tutorial-copy" px={2}>
         <FunFact correctAnswer={correctAnswer} fact={fact} />
       </Box>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

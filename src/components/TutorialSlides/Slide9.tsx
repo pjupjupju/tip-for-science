@@ -1,24 +1,21 @@
 import React, { KeyboardEvent, useRef } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import InputLabel from '@mui/material/InputLabel';
 import { PreviousTips } from '../Game/PreviousTips';
 import { Container } from '../Container';
 import { TutorialHeader } from '../TutorialHeader';
 import { SlideProps } from './types';
-import { SubmitButton } from '../SubmitButton';
+import { TipInputRow } from '../TipInputRow';
 import { FormattedMessage, useIntl } from 'react-intl';
 import washington from './../../assets/washingtonTut.jpg';
-import { tutorialText } from './styles';
-
-const imageStyle = {
-  maxWidth: '100%',
-  alignSelf: 'center',
-  objectFit: 'contain',
-};
+import { tutorialQuestionImage, tutorialText } from './styles';
 
 const previousTips = [28, 105];
+const headingStyles = {
+  ...tutorialText,
+  px: { xs: 1, sm: 3 },
+  py: { xs: 2, sm: 3 },
+};
 
 const Slide9 = ({ onSubmit = () => {} }: SlideProps) => {
   const intl = useIntl();
@@ -31,11 +28,6 @@ const Slide9 = ({ onSubmit = () => {} }: SlideProps) => {
     id: 'app.tutorial.slide.meter',
     defaultMessage: 'm',
     description: 'Tut9 meter',
-  });
-  const placeholder = intl.formatMessage({
-    id: 'app.yourtip',
-    defaultMessage: 'your tip',
-    description: 'Yourtip placeholder',
   });
   const inputRef = useRef<HTMLInputElement>(null);
   const handleClickSubmit = () => {
@@ -71,9 +63,9 @@ const Slide9 = ({ onSubmit = () => {} }: SlideProps) => {
   };
 
   return (
-    <Container>
+    <Container className="tutorial-question">
       <TutorialHeader>
-        <Typography sx={tutorialText} p={3}>
+        <Typography sx={headingStyles}>
           {' '}
           <FormattedMessage
             id="app.tutorial.slide.previousp"
@@ -85,77 +77,20 @@ const Slide9 = ({ onSubmit = () => {} }: SlideProps) => {
         </Typography>
       </TutorialHeader>
       <Box
+        className="tutorial-image"
         component="img"
         src={washington}
         alt="George Washington"
-        sx={imageStyle}
+        sx={tutorialQuestionImage}
       />
-      <PreviousTips previousTips={previousTips} />
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="baseline"
-        flexWrap="wrap"
-        p={1}
-        mt={1}
-        width="100%"
-        maxWidth="960px"
-        mx="auto"
-        boxSizing="border-box"
-      >
-        <InputLabel
-          htmlFor="tip"
-          sx={{
-            flexGrow: 0,
-            flexShrink: 0,
-            width: 'auto',
-            color: 'white',
-            mr: 2,
-          }}
-        >
-          <FormattedMessage
-            id="app.tip"
-            defaultMessage="tip:"
-            description="Tip"
-          />
-        </InputLabel>
-
-        <OutlinedInput
-          id="tip"
-          name="tip"
-          type="number"
-          placeholder={placeholder}
+      <Box className="tutorial-answer">
+        <PreviousTips previousTips={previousTips} />
+        <TipInputRow
           inputRef={inputRef}
           onKeyDown={handleSubmit}
-          sx={{
-            color: 'white',
-            mx: 2,
-            flex: 1,
-            minWidth: '120px',
-            input: {
-              color: 'white',
-              '&::placeholder': {
-                color: 'white',
-                opacity: 0.8,
-              },
-            },
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: 'white',
-            },
-            '&:hover .MuiOutlinedInput-notchedOutline': {
-              borderColor: 'white',
-            },
-            '&.Mui-focused': {
-              boxShadow: 'none',
-            },
-          }}
+          onSubmit={handleClickSubmit}
+          unit={unit}
         />
-
-        <Typography color="white" mr={4}>
-          {unit}
-        </Typography>
-
-        <SubmitButton onClick={handleClickSubmit} />
       </Box>
     </Container>
   );

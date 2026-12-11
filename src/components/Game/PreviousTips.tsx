@@ -25,12 +25,11 @@ const PreviousTips = ({ previousTips, unit }: PreviousTipsProps) =>
           description="Previous tips"
         />
       </Typography>
-      <Box display="flex" justifyContent="center">
+      <Box display="flex" flexWrap="wrap" justifyContent="center" gap={0.5}>
         {previousTips.map((previousTip, index) => (
           <Typography
             key={`previous-tip-${index}-${previousTip}`}
             sx={previousTipStyle}
-            mr={index + 1 !== previousTips.length ? 0.5 : 0}
           >
             <NumberFormat
               value={previousTip}

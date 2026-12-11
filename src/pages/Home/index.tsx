@@ -69,7 +69,7 @@ const Home = ({ user, onLogOut }: HomeProps) => {
             fontWeight={900}
             lineHeight="0.85em"
             mx="auto"
-            fontSize={80}
+            fontSize="min(16vw, 80px)"
           >
             TIP FOR <br />
             SCIENCE

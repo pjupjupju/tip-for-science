@@ -1,6 +1,4 @@
 import React, { FC, useReducer } from 'react';
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import {
   TutorialSlide,
   CommonTutorialProps,
@@ -70,22 +68,14 @@ const Tutorial = ({ slideList }: TutorialProps) => {
   };
 
   return (
-    <Stack
-      direction="column"
-      justifyContent="flex-end"
-      sx={{ width: '100%', height: '100%' }}
-    >
-      <Box sx={{ flexGrow: 1, flexShrink: 0 }}>
-        <TutorialSlide
-          {...slideList[step]}
-          step={step}
-          handleNextStep={handleNextStep}
-          onSubmit={handleSubmitTip}
-          length={slideList.length}
-          currentTip={currentTip}
-        />
-      </Box>
-    </Stack>
+    <TutorialSlide
+      {...slideList[step]}
+      step={step}
+      handleNextStep={handleNextStep}
+      onSubmit={handleSubmitTip}
+      length={slideList.length}
+      currentTip={currentTip}
+    />
   );
 };
 

@@ -10,17 +10,16 @@ import { HomeButton } from './HomeButton';
 import { NextButton } from './NextButton';
 import { FormattedMessage } from 'react-intl';
 
+const headingFontSizes = { xs: 24, sm: 28, md: 32 };
+const detailFontSizes = { xs: 16, sm: 20, md: 24 };
+
 const Slide6 = ({ handleNextStep, currentTip }: SlideProps) => {
   const correctAnswer = 11000;
   return (
-    <Container>
+    <Container className="tutorial-score">
       <TutorialHeader>
         <Typography
-          fontSize={{
-            xs: 24,
-            sm: 28,
-            md: 32,
-          }}
+          fontSize={headingFontSizes}
           color="text.secondary"
           textAlign="center"
           p={3}
@@ -33,12 +32,8 @@ const Slide6 = ({ handleNextStep, currentTip }: SlideProps) => {
           />{' '}
           <Typography
             component="span"
-            sx={{ color: 'accent.main' }}
-            fontSize={{
-              xs: 24,
-              sm: 28,
-              md: 32,
-            }}
+            color="accent.main"
+            fontSize={headingFontSizes}
           >
             {typeof currentTip !== 'undefined'
               ? getScore(currentTip, 11000).toFixed(2)
@@ -51,17 +46,14 @@ const Slide6 = ({ handleNextStep, currentTip }: SlideProps) => {
           />
         </Typography>
       </TutorialHeader>
-      <Box width="100%" height="200px">
+      <Box className="game-chart">
         {typeof currentTip !== 'undefined' && (
           <ScoreChart currentTip={currentTip} correctAnswer={correctAnswer} />
         )}
       </Box>
       <Typography
-        fontSize={{
-          xs: 16,
-          sm: 20,
-          md: 24,
-        }}
+        className="tutorial-copy"
+        fontSize={detailFontSizes}
         color="text.secondary"
         textAlign="center"
         py={4}
@@ -73,7 +65,7 @@ const Slide6 = ({ handleNextStep, currentTip }: SlideProps) => {
           description="Tut6 whenpoints"
         />
       </Typography>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>

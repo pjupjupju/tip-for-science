@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
+import '../gameLayout.css';
 
 export interface CommonTutorialProps {
   step: number;
@@ -20,13 +20,15 @@ export const TutorialSlide = ({
   ...contentProps
 }: TutorialSlideProps) => {
   return (
-    <Stack direction="column" alignItems="center" width="100%" height="100%">
-      <Content {...contentProps} />
+    <div className="game-viewport tutorial-slide">
+      <div className="tutorial-content">
+        <Content {...contentProps} />
+      </div>
       {StepperComponent && (
-        <Box p={1}>
+        <Box className="tutorial-stepper" p={1}>
           <StepperComponent {...contentProps} />
         </Box>
       )}
-    </Stack>
+    </div>
   );
 };

@@ -12,16 +12,15 @@ import elephant from './../../assets/elephantTut.jpg';
 
 const imageStyle = getTutorialImageStyle(elephant);
 
+const tipFontSizes = [18, 24, 24];
+const legendFontSizes = { xs: 16, sm: 20, md: 24 };
+
 const Slide2 = ({ handleNextStep }: SlideProps) => {
   return (
-    <Container>
+    <Container className="tutorial-story">
       <TutorialHeader>
         <Typography
-          fontSize={{
-            xs: 16,
-            sm: 20,
-            md: 24,
-          }}
+          fontSize={legendFontSizes}
           color="text.secondary"
           textAlign="center"
           px={1}
@@ -34,13 +33,10 @@ const Slide2 = ({ handleNextStep }: SlideProps) => {
           />
         </Typography>
       </TutorialHeader>
-      <Box sx={imageStyle} />
+      <Box className="tutorial-image" sx={imageStyle} />
       <Typography
-        fontSize={{
-          xs: 16,
-          sm: 20,
-          md: 24,
-        }}
+        className="tutorial-copy"
+        fontSize={legendFontSizes}
         color="text.secondary"
         textAlign="center"
         px={1}
@@ -51,11 +47,11 @@ const Slide2 = ({ handleNextStep }: SlideProps) => {
           defaultMessage="The largest known elephant was shot dead in 1956 in Angola. Let's say the previous players of Tip for Science guessed that this colossal creature weighed"
           description="Tut2 ffeleph"
         />{' '}
-        <Typography component="span" color="primary" fontSize={[18, 24, 24]}>
+        <Typography component="span" color="primary" fontSize={tipFontSizes}>
           8 300
         </Typography>
         ,{' '}
-        <Typography component="span" color="primary" fontSize={[18, 24, 24]}>
+        <Typography component="span" color="primary" fontSize={tipFontSizes}>
           9 500
         </Typography>
         ,{' '}
@@ -64,7 +60,7 @@ const Slide2 = ({ handleNextStep }: SlideProps) => {
           defaultMessage="or"
           description="Tut2 or"
         />{' '}
-        <Typography component="span" color="primary" fontSize={[18, 24, 24]}>
+        <Typography component="span" color="primary" fontSize={tipFontSizes}>
           15 000{' '}
         </Typography>
         <FormattedMessage
@@ -74,7 +70,7 @@ const Slide2 = ({ handleNextStep }: SlideProps) => {
         />
         .
       </Typography>
-      <Box mt="auto" display="flex" justifyContent="space-between" width="100%">
+      <Box className="tutorial-actions" mt="auto" display="flex" justifyContent="space-between" width="100%">
         <HomeButton />
         <NextButton handleNextStep={handleNextStep} />
       </Box>
