@@ -37,9 +37,9 @@ const Slide5 = ({ handleNextStep, currentTip }: SlideProps) => {
             thousandSeparator={' '}
           />{' '}
           <FormattedMessage
-            id="app.kgunit"
+            id="app.unitkg"
             defaultMessage="kg"
-            description="kgunit"
+            description="unit kg"
           />
         </Typography>
       </TutorialHeader>

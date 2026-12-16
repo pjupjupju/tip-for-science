@@ -15,7 +15,7 @@
   "score.high.1": "Goed gedaan!",
   "score.high.2": "Lekker bezig!",
   "score.high.3": "Knap geschat!",
-  "score.high.4": "Goed gespeeld!",
+  "score.high.4": "Goed gedaan!",
   "score.near.0": "Zo precies dat zelfs de rekenmachine begon te zweten. 🧮",
   "score.near.1": "De statistici applaudisseren. En rekenen al uit hoe groot de kans was. 👏",
   "score.near.2": "De glazen bol wil weten hoe je dat doet. 🔮",
@@ -142,12 +142,13 @@
   "app.questionnaire.innacurate": "Enigszins onjuist",
   "app.questionnaire.neither": "Juist noch onjuist",
   "app.questionnaire.acurate": "Enigszins juist",
-  "app.questionnaire.completelyacurate": "Enigszins juist",
+  "app.questionnaire.completelyacurate": "Zeer juist",
   "app.questionnaire.completed": "Je hebt alle vragen van de vragenlijst ingevuld. Je kunt nu verder spelen of teruggaan naar het hoofdscherm.",
   "app.questionnaire.finished": "Klaar! Hier is verder niets meer te doen.",
   "app.questionnaire.send": "Verzenden",
   "app.settings.menu.nationality": "Nationaliteit",
   "app.settings.menu.nationality.undisclosed": "Zeg ik liever niet",
   "app.settings.menu.saveError": "Je instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+  "app.questionnaire.questionnaire": "Vragenlijst",
   "app.settings.menu.language": "Taal"
 }
