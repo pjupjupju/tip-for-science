@@ -83,6 +83,7 @@
   "app.settings.menu.otherinfo": "Další (volitelné) info",
   "app.settings.menu.passwordcur": "Současné heslo",
   "app.settings.menu.passwordnew2": "Nové heslo znovu",
+  "app.settings.menu.continuingHome": "Přechod do hlavního menu za {seconds, number}…",
   "app.settings.menu.save": "Uložit",
   "app.settings.menu.saved": "✓ Nastavení aktualizováno",
   "app.settings.menu.settings": "Nastavení účtu",

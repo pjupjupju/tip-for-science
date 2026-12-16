@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Doplňujúce (nepovinné) údaje",
   "app.settings.menu.passwordcur": "Aktuálne heslo",
   "app.settings.menu.passwordnew2": "Zopakuj nové heslo",
+  "app.settings.menu.continuingHome": "Prechod do hlavného menu o {seconds, number}…",
   "app.settings.menu.save": "Uložiť",
   "app.settings.menu.saved": "✓ Nastavenia boli aktualizované",
   "app.settings.menu.settings": "Nastavenia účtu",

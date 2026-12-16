@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Πρόσθετες (προαιρετικές) πληροφορίες",
   "app.settings.menu.passwordcur": "Τρέχων κωδικός",
   "app.settings.menu.passwordnew2": "Επανάληψη νέου κωδικού",
+  "app.settings.menu.continuingHome": "Μετάβαση στο κύριο μενού σε {seconds, number}…",
   "app.settings.menu.save": "Αποθήκευση",
   "app.settings.menu.saved": "✓ Οι ρυθμίσεις ενημερώθηκαν",
   "app.settings.menu.settings": "Ρυθμίσεις λογαριασμού",

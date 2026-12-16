@@ -54,6 +54,7 @@
   "app.settings.menu.specifygender": "specifica (se vuoi)",
   "app.settings.menu.otherinfo": "Informazioni aggiuntive (facoltative)",
   "app.settings.menu.passwordcur": "Password attuale",
+  "app.settings.menu.continuingHome": "Ritorno al menu principale tra {seconds, number}…",
   "app.settings.menu.save": "Salva",
   "app.settings.menu.saved": "✓ Impostazioni aggiornate",
   "app.settings.menu.settings": "Impostazioni dell'account",

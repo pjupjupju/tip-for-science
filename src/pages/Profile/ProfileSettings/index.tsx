@@ -1,12 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client';
 import { Controller, useForm } from 'react-hook-form';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import InputLabel from '@mui/material/InputLabel';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
+import Snackbar from '@mui/material/Snackbar';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -52,6 +54,11 @@ const submitButtonStyles = { flex: 1, color: 'white' };
 
 const ProfileSettings = ({ user }: { user: User | null }) => {
   const intl = useIntl();
+  const navigate = useNavigate();
+  const { pathname, search, hash, state } = useLocation();
+  const isNewProfile = state?.newProfileUserId === user.id;
+  const [secondsUntilHome, setSecondsUntilHome] = useState<number | null>(null);
+  const isContinuing = secondsUntilHome !== null;
   const nationalityOptions = useMemo(
     () => [
       {
@@ -118,17 +125,39 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
 
   const [updateUser, { loading, error }] = useMutation(UPDATE_USER_MUTATION, {
     ...updateUserRefetchOptions,
-    onCompleted: ({ updateUser }) => {
-      setLog(updateUser);
-      setTimeout(() => setLog(false), 5000);
-    },
+    onCompleted: ({ updateUser }) => setLog(updateUser),
   });
+
+  useEffect(() => {
+    if (!log) return;
+    const timer = setTimeout(() => setLog(false), 5000);
+    return () => clearTimeout(timer);
+  }, [log]);
+
+  useEffect(() => {
+    if (secondsUntilHome === null) return;
+
+    if (isNewProfile) {
+      navigate({ pathname, search, hash }, { replace: true });
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      if (secondsUntilHome === 1) {
+        navigate('/', { replace: true });
+      } else {
+        setSecondsUntilHome(secondsUntilHome - 1);
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [hash, isNewProfile, navigate, pathname, search, secondsUntilHome]);
 
   const onSubmit = async (values: {
     age?: string;
     gender?: string;
     otherGender?: string;
   }) => {
+    if (isContinuing) return;
     setErrors([]);
     let changeSet = {};
 
@@ -146,7 +175,10 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
     }
 
     try {
-      await updateUser({ variables: changeSet });
+      if (!isNewProfile || Object.keys(changeSet).length > 0) {
+        const { data } = await updateUser({ variables: changeSet });
+        if (data?.updateUser !== true) return;
+      }
     } catch {
       return;
     }
@@ -156,6 +188,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
       gender: values.gender ?? initialGender,
       otherGender: values.otherGender ?? initialOtherGender,
     });
+    if (isNewProfile) setSecondsUntilHome(3);
   };
 
   const onLanguageChange = (language?: string) => {
@@ -193,7 +226,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
       <LanguageSelector
         value={user.language}
         onChange={onLanguageChange}
-        disabled={loading || isSubmitting}
+        disabled={loading || isSubmitting || isContinuing}
       />
       <InputLabel htmlFor="nationality" sx={labelStyles}>
         <FormattedMessage
@@ -209,7 +242,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
         getOptionKey={(option) => option.code}
         getOptionLabel={(option) => option.name}
         onChange={(_, option) => onNationalityChange(option.code)}
-        disabled={loading || isSubmitting}
+        disabled={loading || isSubmitting || isContinuing}
         disableClearable
       />
 
@@ -254,6 +287,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
                     {...register('gender')}
                     id="woman"
                     value="woman"
+                    disabled={isContinuing}
                     sx={radioStyles}
                   />
                   <InputLabel htmlFor="woman" sx={radioLabelStyles}>
@@ -269,6 +303,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
                     {...register('gender')}
                     id="man"
                     value="man"
+                    disabled={isContinuing}
                     sx={radioStyles}
                   />
                   <InputLabel htmlFor="man" sx={radioLabelStyles}>
@@ -284,6 +319,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
                     {...register('gender')}
                     id="enby"
                     value="enby"
+                    disabled={isContinuing}
                     sx={radioStyles}
                   />
                   <InputLabel htmlFor="enby" sx={radioLabelStyles}>
@@ -299,6 +335,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
                     {...register('gender')}
                     id="other"
                     value="other"
+                    disabled={isContinuing}
                     sx={radioStyles}
                   />
                   <InputLabel htmlFor="other" sx={radioLabelStyles}>
@@ -316,6 +353,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
             <OutlinedInput
               placeholder={placeholder}
               sx={otherGenderInputStyles}
+              disabled={isContinuing}
               {...register('otherGender')}
             />
           )}
@@ -333,6 +371,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
           min={18}
           max={120}
           sx={settingInputStyles}
+          disabled={isContinuing}
           {...register('age')}
         />
 
@@ -354,8 +393,8 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
           </Typography>
         )}
 
-        <Stack mt="auto" direction="column" width="100%" mb={2}>
-          {log === true && (
+        <Stack mt="auto" direction="column" width="100%" mb={2} position="relative">
+          {log === true && !isContinuing && (
             <Stack
               direction="row"
               px={3}
@@ -377,7 +416,9 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
             type="submit"
             variant="contained"
             sx={submitButtonStyles}
-            disabled={!isDirty || isSubmitting || loading}
+            disabled={
+              (!isDirty && !isNewProfile) || isSubmitting || loading || isContinuing
+            }
           >
             <FormattedMessage
               id="app.settings.menu.save"
@@ -385,6 +426,25 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
               description="Save label"
             />
           </Button>
+          <Snackbar
+            open={isContinuing}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+            sx={{ position: 'absolute', bottom: { xs: '100%', sm: '100%' }, mb: 1.5 }}
+            slotProps={{
+              content: {
+                role: 'status',
+                sx: { justifyContent: 'center', textAlign: 'center' },
+              },
+            }}
+            message={
+              <FormattedMessage
+                id="app.settings.menu.continuingHome"
+                defaultMessage="Continuing to the main menu in {seconds, number}…"
+                description="Countdown before returning home after signup"
+                values={{ seconds: secondsUntilHome }}
+              />
+            }
+          />
         </Stack>
       </Stack>
     </Stack>

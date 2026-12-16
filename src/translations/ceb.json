@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Dugang nga impormasyon (boluntaryo)",
   "app.settings.menu.passwordcur": "Kasamtangang password",
   "app.settings.menu.passwordnew2": "Kumpirmahi ang bag-ong password",
+  "app.settings.menu.continuingHome": "Moadto sa pangunang menu sa {seconds, number}…",
   "app.settings.menu.save": "I-save",
   "app.settings.menu.saved": "✓ Na-update ang Settings",
   "app.settings.menu.settings": "Mga setting sa account",

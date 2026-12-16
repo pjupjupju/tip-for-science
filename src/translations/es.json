@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Información adicional (voluntaria)",
   "app.settings.menu.passwordcur": "Contraseña actual",
   "app.settings.menu.passwordnew2": "Repetir la nueva contraseña",
+  "app.settings.menu.continuingHome": "Volviendo al menú principal en {seconds, number}…",
   "app.settings.menu.save": "Guardar",
   "app.settings.menu.saved": "✓ Configuración actualizada",
   "app.settings.menu.settings": "Configuración de la cuenta",

@@ -54,6 +54,7 @@
   "app.settings.menu.specifygender": "toelichting (als je wilt)",
   "app.settings.menu.otherinfo": "Aanvullende (vrijwillige) informatie",
   "app.settings.menu.passwordcur": "Huidig wachtwoord",
+  "app.settings.menu.continuingHome": "Terug naar het hoofdmenu over {seconds, number}…",
   "app.settings.menu.save": "Opslaan",
   "app.settings.menu.saved": "✓ Instellingen bijgewerkt",
   "app.settings.menu.settings": "Accountinstellingen",

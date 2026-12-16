@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "معلومات إضافية (اختيارية)",
   "app.settings.menu.passwordcur": "كلمة المرور الحالية",
   "app.settings.menu.passwordnew2": "أعد كتابة كلمة المرور الجديدة",
+  "app.settings.menu.continuingHome": "الانتقال إلى القائمة الرئيسية خلال {seconds, number}…",
   "app.settings.menu.save": "حفظ",
   "app.settings.menu.saved": "✓ تم تحديث الإعدادات",
   "app.settings.menu.settings": "إعدادات الحساب",

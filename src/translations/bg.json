@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Допълнителна (незадължителна) информация",
   "app.settings.menu.passwordcur": "Текуща парола",
   "app.settings.menu.passwordnew2": "Повторете новата парола",
+  "app.settings.menu.continuingHome": "Преминаване към главното меню след {seconds, number}…",
   "app.settings.menu.save": "Запазване",
   "app.settings.menu.saved": "✓ Настройките са актуализирани",
   "app.settings.menu.settings": "Настройки на акаунта",

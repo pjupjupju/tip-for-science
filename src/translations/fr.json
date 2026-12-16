@@ -54,6 +54,7 @@
   "app.settings.menu.specifygender": "précisez (si vous le souhaitez)",
   "app.settings.menu.otherinfo": "Informations complémentaires (facultatives)",
   "app.settings.menu.passwordcur": "Mot de passe actuel",
+  "app.settings.menu.continuingHome": "Retour au menu principal dans {seconds, number}…",
   "app.settings.menu.save": "Enregistrer",
   "app.settings.menu.saved": "✓ Paramètres enregistrés",
   "app.settings.menu.settings": "Paramètres du compte",

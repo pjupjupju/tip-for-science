@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "추가 정보 (선택)",
   "app.settings.menu.passwordcur": "현재 비밀번호",
   "app.settings.menu.passwordnew2": "새 비밀번호 확인",
+  "app.settings.menu.continuingHome": "메인 메뉴로 이동하기까지 {seconds, number}…",
   "app.settings.menu.save": "저장",
   "app.settings.menu.saved": "✓ 설정이 업데이트되었어요",
   "app.settings.menu.settings": "계정 설정",

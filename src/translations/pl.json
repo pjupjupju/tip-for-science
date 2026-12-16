@@ -64,6 +64,7 @@
   "app.settings.menu.otherinfo": "Dodatkowe informacje (podanie dobrowolne)",
   "app.settings.menu.passwordcur": "Obecne hasło",
   "app.settings.menu.passwordnew2": "Powtórz nowe hasło",
+  "app.settings.menu.continuingHome": "Powrót do menu głównego za {seconds, number}…",
   "app.settings.menu.save": "Zapisz",
   "app.settings.menu.saved": "✓ Ustawienia zapisane",
   "app.settings.menu.settings": "Ustawienia konta",

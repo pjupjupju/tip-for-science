@@ -54,6 +54,7 @@
   "app.settings.menu.specifygender": "Ange (om du vill)",
   "app.settings.menu.otherinfo": "Ytterligare information (frivillig)",
   "app.settings.menu.passwordcur": "Nuvarande lösenord",
+  "app.settings.menu.continuingHome": "Tillbaka till huvudmenyn om {seconds, number}…",
   "app.settings.menu.save": "Spara",
   "app.settings.menu.saved": "✓ Inställningarna har uppdaterats",
   "app.settings.menu.settings": "Kontoinställningar",

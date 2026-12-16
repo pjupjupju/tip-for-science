@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "その他の情報（任意）",
   "app.settings.menu.passwordcur": "現在のパスワード",
   "app.settings.menu.passwordnew2": "新しいパスワード（確認）",
+  "app.settings.menu.continuingHome": "メインメニューに戻るまであと{seconds, number}…",
   "app.settings.menu.save": "保存",
   "app.settings.menu.saved": "✓ 設定を更新しました",
   "app.settings.menu.settings": "アカウント設定",

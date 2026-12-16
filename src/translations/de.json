@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Zusätzliche (freiwillige) Angaben",
   "app.settings.menu.passwordcur": "Aktuelles Passwort",
   "app.settings.menu.passwordnew2": "Neues Passwort wiederholen",
+  "app.settings.menu.continuingHome": "Weiter zum Hauptmenü in {seconds, number}…",
   "app.settings.menu.save": "Speichern",
   "app.settings.menu.saved": "✓ Einstellungen aktualisiert",
   "app.settings.menu.settings": "Kontoeinstellungen",

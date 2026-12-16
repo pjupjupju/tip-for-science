@@ -269,6 +269,10 @@
     "defaultMessage": "All data will be anonymized before evaluation.",
     "description": "Anon text"
   },
+  "app.settings.menu.continuingHome": {
+    "defaultMessage": "Continuing to the main menu in {seconds, number}…",
+    "description": "Countdown before returning home after signup"
+  },
   "app.settings.menu.gender": {
     "defaultMessage": "I am...",
     "description": "Gender label"

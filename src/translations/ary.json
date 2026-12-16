@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "Ma3loumat idafia (ila bghiti)",
   "app.settings.menu.passwordcur": "Kalimat ssir l 7aliya",
   "app.settings.menu.passwordnew2": "3awed kteb kalimat ssir l jadida",
+  "app.settings.menu.continuingHome": "Ghadi nmchiw l-menu rra2issi f {seconds, number}…",
   "app.settings.menu.save": "Sjjel",
   "app.settings.menu.saved": "✓ T7eddto l2i3dadat",
   "app.settings.menu.settings": "2i3dadat dial l 7isab",

@@ -76,7 +76,10 @@ const SignUp = () => {
     });
 
     if (data && !data.signUp.errors) {
-      navigate('/profile/profile');
+      navigate('/profile/profile', {
+        replace: true,
+        state: { newProfileUserId: data.signUp.viewer?.user?.id },
+      });
     } else {
       setErrors(data!.signUp!.errors);
     }

@@ -2,7 +2,7 @@ import React from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import { Container } from '../Container';
+import { Container, containerXpadding } from '../Container';
 import { TranslucentBox } from '../TranslucentBox';
 import { FormattedMessage } from 'react-intl';
 
@@ -22,57 +22,66 @@ const TooCloseDialog = ({
 
   return (
     <TranslucentBox>
-      <Container>
+      <Container noPadding>
         <Box
-          p={3}
           display="flex"
-          flexDirection="column"
-          alignItems="center"
-          justifyContent="center"
-          width="100%"
           height="100%"
-          boxSizing="border-box"
-          zIndex={3}
+          px={containerXpadding}
+          sx={{ overflowY: 'auto' }}
         >
-          <Typography
-            variant="body1"
-            fontWeight={500}
-            textAlign="center"
-            color="white"
-            my={3}
-          >
-            <FormattedMessage
-              id="app.game.tooclose"
-              defaultMessage="Wow! That was REALLY close! Did you actually know the correct answer, or did you just make an amazing guess?"
-              description="Too close"
-            />
-            <br />
-            <FormattedMessage
-              id="app.game.closedontworry"
-              defaultMessage="Don't worry, this won't affect your score, but it helps us with data analysis. :)"
-              description="Don't worry"
-            />
-          </Typography>
           <Box
-            display="flex"
-            justifyContent="space-between"
+            m="auto"
             width="100%"
-            mt={2}
+            maxWidth={560}
+            p={{ xs: 2, sm: 3 }}
+            boxSizing="border-box"
+            sx={{
+              bgcolor: 'rgba(0, 0, 0, 0.65)',
+              borderRadius: 2,
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.55)',
+            }}
           >
-            <Button variant="contained" onClick={handleClickGuessed}>
+            <Typography
+              variant="body1"
+              fontWeight={500}
+              textAlign="center"
+              color="white"
+            >
               <FormattedMessage
-                id="app.game.guessed"
-                defaultMessage="I guessed"
-                description="Guessed"
+                id="app.game.tooclose"
+                defaultMessage="Wow! That was REALLY close! Did you actually know the correct answer, or did you just make an amazing guess?"
+                description="Too close"
               />
-            </Button>
-            <Button variant="contained" onClick={handleClickKnewIt}>
+              <br />
               <FormattedMessage
-                id="app.game.knew"
-                defaultMessage="I knew"
-                description="Knew"
+                id="app.game.closedontworry"
+                defaultMessage="Don't worry, this won't affect your score, but it helps us with data analysis. :)"
+                description="Don't worry"
               />
-            </Button>
+            </Typography>
+            <Box
+              display="flex"
+              flexWrap="wrap"
+              justifyContent="space-between"
+              gap={1}
+              mt={2}
+              sx={{ '& > .MuiButton-root': { flexGrow: { xs: 1, sm: 0 } } }}
+            >
+              <Button variant="contained" onClick={handleClickGuessed}>
+                <FormattedMessage
+                  id="app.game.guessed"
+                  defaultMessage="I guessed"
+                  description="Guessed"
+                />
+              </Button>
+              <Button variant="contained" onClick={handleClickKnewIt}>
+                <FormattedMessage
+                  id="app.game.knew"
+                  defaultMessage="I knew"
+                  description="Knew"
+                />
+              </Button>
+            </Box>
           </Box>
         </Box>
       </Container>

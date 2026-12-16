@@ -59,6 +59,7 @@
   "app.settings.menu.otherinfo": "További (önkéntes) adatok",
   "app.settings.menu.passwordcur": "Aktuális jelszó",
   "app.settings.menu.passwordnew2": "Új jelszó még egyszer",
+  "app.settings.menu.continuingHome": "Visszatérés a főmenübe {seconds, number} mp múlva…",
   "app.settings.menu.save": "Mentés",
   "app.settings.menu.saved": "✓ Beállítások frissítve",
   "app.settings.menu.settings": "Profil beállítások",
