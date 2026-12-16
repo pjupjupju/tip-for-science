@@ -1,4 +1,10 @@
 import { gql } from '@apollo/client';
+import { AuthQueryName } from './authQuery';
+
+export const updateUserRefetchOptions = {
+  refetchQueries: [AuthQueryName],
+  awaitRefetchQueries: true,
+};
 
 export const UPDATE_USER_MUTATION = gql`
   mutation SignUpMutation(
@@ -8,6 +14,7 @@ export const UPDATE_USER_MUTATION = gql`
     $age: Int
     $gender: String
     $language: String
+    $nationality: String
   ) {
     updateUser(
       email: $email
@@ -16,6 +23,7 @@ export const UPDATE_USER_MUTATION = gql`
       age: $age
       gender: $gender
       language: $language
+      nationality: $nationality
     )
   }
 `;

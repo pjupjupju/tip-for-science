@@ -281,6 +281,14 @@
     "defaultMessage": "Man",
     "description": "Man label"
   },
+  "app.settings.menu.nationality": {
+    "defaultMessage": "Nationality",
+    "description": "Nationality label"
+  },
+  "app.settings.menu.nationality.undisclosed": {
+    "defaultMessage": "Prefer not to disclose",
+    "description": "Option to withhold nationality"
+  },
   "app.settings.menu.nonbinary": {
     "defaultMessage": "Nonbinary",
     "description": "Nonbinary label"
@@ -300,6 +308,9 @@
   "app.settings.menu.save": {
     "defaultMessage": "Save",
     "description": "Save label"
+  },
+  "app.settings.menu.saveError": {
+    "defaultMessage": "Could not save your settings. Try again."
   },
   "app.settings.menu.saved": {
     "defaultMessage": "✓ Settings updated",

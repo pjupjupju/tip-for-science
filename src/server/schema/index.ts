@@ -147,6 +147,7 @@ export const typeDefs = /* GraphQL */ gql`
       age: Int
       gender: String
       language: String
+      nationality: String
     ): Boolean!
     wipeBatches: Boolean
   }
@@ -185,6 +186,7 @@ export const typeDefs = /* GraphQL */ gql`
     createdAt: DateTime!
     updatedAt: DateTime!
     language: String
+    nationality: String!
     nextQuestionnaireAfterQuestion: String
     ipipBundle: [Int!]!
     isQuestionnaireActive: Boolean!

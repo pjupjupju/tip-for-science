@@ -13,6 +13,7 @@ export interface User {
   nextQuestionnaireAfterQuestion?: string;
   isQuestionnaireActive?: boolean;
   language?: string;
+  nationality?: string;
 }
 
 export interface LanguageOption {

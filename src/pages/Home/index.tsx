@@ -1,12 +1,16 @@
 import React from 'react';
+import { useMutation } from '@apollo/client';
 import Helmet from 'react-helmet';
 import { FormattedMessage } from 'react-intl';
 import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import { useNavigate } from 'react-router-dom';
 import { MenuButton, Container } from '../../components';
 import { TargetImage } from '../../components/TargetImage';
+import { UPDATE_USER_MUTATION, updateUserRefetchOptions } from '../../gql';
+import { DEFAULT_LANGUAGE, getUserLanguage } from '../../language';
 import { User, UserRole } from '../../types';
 
 interface HomeProps {
@@ -17,6 +21,10 @@ interface HomeProps {
 const Home = ({ user, onLogOut }: HomeProps) => {
   const isSignedIn = !!user;
   const navigate = useNavigate();
+  const [updateUser, { loading, error }] = useMutation(
+    UPDATE_USER_MUTATION,
+    updateUserRefetchOptions
+  );
 
   const handleClickAbout = () => {
     navigate('/about');
@@ -40,6 +48,10 @@ const Home = ({ user, onLogOut }: HomeProps) => {
 
   const handleClickLogOut = () => {
     onLogOut();
+  };
+
+  const handleSwitchToEnglish = () => {
+    updateUser({ variables: { language: DEFAULT_LANGUAGE } }).catch(() => undefined);
   };
 
   const buttonStyles = { flex: 1 };
@@ -121,6 +133,29 @@ const Home = ({ user, onLogOut }: HomeProps) => {
                   description="Logout button"
                 />
               </MenuButton>
+              {getUserLanguage(user.language) !== DEFAULT_LANGUAGE && (
+                <Stack alignItems="center" pt={3}>
+                  <Link
+                    component="button"
+                    type="button"
+                    lang="en"
+                    color="primary"
+                    fontSize={14}
+                    onClick={handleSwitchToEnglish}
+                    disabled={loading}
+                  >
+                    Switch to English
+                  </Link>
+                  {error && (
+                    <Typography role="alert" color="error">
+                      <FormattedMessage
+                        id="app.settings.menu.saveError"
+                        defaultMessage="Could not save your settings. Try again."
+                      />
+                    </Typography>
+                  )}
+                </Stack>
+              )}
             </>
           )}
           {!isSignedIn && (

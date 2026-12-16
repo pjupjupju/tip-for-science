@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useMutation } from '@apollo/client';
 import { Controller, useForm } from 'react-hook-form';
 import Box from '@mui/material/Box';
@@ -13,12 +13,17 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import * as Yup from 'yup';
 
 import { LanguageSelector } from '../../../components/LanguageSelector';
+import { SettingsAutocomplete } from '../../../components/SettingsAutocomplete';
 import {
   labelStyles,
   settingInputStyles,
 } from '../../../components/commonStyleSheets';
 import { useYupValidationResolver } from '../../../helpers';
-import { AuthQueryName, UPDATE_USER_MUTATION } from '../../../gql';
+import { UPDATE_USER_MUTATION, updateUserRefetchOptions } from '../../../gql';
+import {
+  getNationalityOptions,
+  NATIONALITY_NOT_DISCLOSED,
+} from '../../../helpers/nationality';
 import { User } from '../../../types';
 
 enum Genders {
@@ -47,6 +52,23 @@ const submitButtonStyles = { flex: 1, color: 'white' };
 
 const ProfileSettings = ({ user }: { user: User | null }) => {
   const intl = useIntl();
+  const nationalityOptions = useMemo(
+    () => [
+      {
+        code: NATIONALITY_NOT_DISCLOSED,
+        name: intl.formatMessage({
+          id: 'app.settings.menu.nationality.undisclosed',
+          defaultMessage: 'Prefer not to disclose',
+          description: 'Option to withhold nationality',
+        }),
+      },
+      ...getNationalityOptions(intl.locale),
+    ],
+    [intl]
+  );
+  const nationality =
+    nationalityOptions.find(({ code }) => code === user.nationality) ??
+    nationalityOptions[0];
   const placeholder = intl.formatMessage({
     id: 'app.settings.menu.specifygender',
     defaultMessage: 'specify (if you like)',
@@ -94,9 +116,8 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
   });
   const watchGender = watch('gender');
 
-  const [updateUser, { loading }] = useMutation(UPDATE_USER_MUTATION, {
-    refetchQueries: [AuthQueryName],
-    awaitRefetchQueries: true,
+  const [updateUser, { loading, error }] = useMutation(UPDATE_USER_MUTATION, {
+    ...updateUserRefetchOptions,
     onCompleted: ({ updateUser }) => {
       setLog(updateUser);
       setTimeout(() => setLog(false), 5000);
@@ -124,7 +145,11 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
       };
     }
 
-    await updateUser({ variables: changeSet });
+    try {
+      await updateUser({ variables: changeSet });
+    } catch {
+      return;
+    }
     reset({
       age:
         typeof values.age === 'undefined' ? initialAge : String(values.age),
@@ -135,8 +160,12 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
 
   const onLanguageChange = (language?: string) => {
     if (language && language !== user.language) {
-      updateUser({ variables: { language } });
+      updateUser({ variables: { language } }).catch(() => undefined);
     }
+  };
+
+  const onNationalityChange = (nationality: string) => {
+    updateUser({ variables: { nationality } }).catch(() => undefined);
   };
 
   return (
@@ -164,7 +193,24 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
       <LanguageSelector
         value={user.language}
         onChange={onLanguageChange}
-        disabled={loading}
+        disabled={loading || isSubmitting}
+      />
+      <InputLabel htmlFor="nationality" sx={labelStyles}>
+        <FormattedMessage
+          id="app.settings.menu.nationality"
+          defaultMessage="Nationality"
+          description="Nationality label"
+        />
+      </InputLabel>
+      <SettingsAutocomplete
+        id="nationality"
+        options={nationalityOptions}
+        value={nationality}
+        getOptionKey={(option) => option.code}
+        getOptionLabel={(option) => option.name}
+        onChange={(_, option) => onNationalityChange(option.code)}
+        disabled={loading || isSubmitting}
+        disableClearable
       />
 
       <Stack
@@ -299,6 +345,14 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
             ))}
           </Box>
         )}
+        {error && (
+          <Typography role="alert" color="error">
+            <FormattedMessage
+              id="app.settings.menu.saveError"
+              defaultMessage="Could not save your settings. Try again."
+            />
+          </Typography>
+        )}
 
         <Stack mt="auto" direction="column" width="100%" mb={2}>
           {log === true && (
@@ -323,7 +377,7 @@ const ProfileSettings = ({ user }: { user: User | null }) => {
             type="submit"
             variant="contained"
             sx={submitButtonStyles}
-            disabled={!isDirty || isSubmitting}
+            disabled={!isDirty || isSubmitting || loading}
           >
             <FormattedMessage
               id="app.settings.menu.save"

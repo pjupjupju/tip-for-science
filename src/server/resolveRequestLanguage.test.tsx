@@ -24,7 +24,7 @@ function createClient(language: string | null) {
     user: language === null ? null : {
       __typename: 'User', id: 'user', email: 'test@example.com', slug: 'test',
       role: 'player', score: 0, createdAt: '2026-01-01', updatedAt: '2026-01-01',
-      age: null, gender: null, language, isQuestionnaireActive: false,
+      age: null, gender: null, language, nationality: 'PL', isQuestionnaireActive: false,
       nextQuestionnaireAfterQuestion: null, ipipBundle: [],
     },
   }));

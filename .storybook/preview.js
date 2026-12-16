@@ -5,7 +5,7 @@ import { MockedProvider } from '@apollo/client/testing';
 import { MemoryRouter } from 'react-router-dom';
 import { AUTH_QUERY } from '../src/gql/authQuery';
 import { LanguageProvider } from '../src/LanguageProvider';
-import { muiTheme, resetStyles } from '../src/theme';
+import { globalStyleRules, muiTheme } from '../src/theme';
 import '../src/index.css';
 
 export const parameters = {
@@ -33,12 +33,14 @@ const authMock = {
   maxUsageCount: Infinity,
 };
 
+const globalStyles = <GlobalStyles styles={globalStyleRules} />;
+
 const wrapper = (storyFn) => (
   <MemoryRouter>
     <MockedProvider mocks={[authMock]}>
       <LanguageProvider>
         <ThemeProvider theme={muiTheme}>
-          <GlobalStyles styles={resetStyles} />
+          {globalStyles}
           {storyFn()}
         </ThemeProvider>
       </LanguageProvider>

@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import { Container } from '..';
-import '../gameLayout.css';
 
 interface NoMoreQuestionsProps {
   score: Number;

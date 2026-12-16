@@ -141,6 +141,9 @@
   "app.questionnaire.completelyacurate": "Stämmer mycket bra",
   "app.questionnaire.completed": "Du har besvarat alla frågor i frågeformuläret. Nu kan du fortsätta spela spelet eller återgå till huvudmenyn.",
   "app.questionnaire.finished": "Klart, det finns inget mer här!",
+  "app.settings.menu.nationality": "Nationalitet",
+  "app.settings.menu.nationality.undisclosed": "Vill inte uppge",
+  "app.settings.menu.saveError": "Det gick inte att spara dina inställningar. Försök igen.",
   "app.settings.menu.language": "Språk",
   "app.questionnaire.thankyou": "Tack"
 }

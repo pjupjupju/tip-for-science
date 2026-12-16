@@ -13,6 +13,8 @@ import { detectLanguage } from './io/detectLanguage';
 import { getTranslationBatch, getTranslationSheets } from './io/googleSheets';
 import { upsertQuestionTranslations } from './model/importTranslations';
 import { parseTranslations } from './io/parseTranslations';
+import { User } from './schema/types/viewer';
+import { NATIONALITY_NOT_DISCLOSED } from '../helpers/nationality';
 
 jest.mock('./model', () => ({
   createUser: jest.fn(), findUserByEmail: jest.fn(), findUserById: jest.fn(),
@@ -43,14 +45,35 @@ beforeEach(() => {
   mocked(findAdmin).mockResolvedValue({ id: 'user', role: 'admin' });
 });
 
-test('signup stores the suggested language in the session token and saves the session', async () => {
+test('signup uses IP country for nationality and saves the suggested language in the session', async () => {
   mocked(detectLanguage).mockResolvedValue({ country: 'PL', language: 'pl' });
   mocked(model.createUser).mockResolvedValue({ id: 'new', language: 'pl' });
   await signUp(null, { email: 'new@example.com', password: 'password' }, context);
-  expect(model.createUser).toHaveBeenCalledWith(expect.objectContaining({ language: 'pl' }), context);
+  expect(model.createUser).toHaveBeenCalledWith(
+    expect.objectContaining({ country: 'PL', language: 'pl', nationality: 'PL' }),
+    context
+  );
   expect(decode(context.request.session.token)).toMatchObject({ id: 'new', language: 'pl' });
   expect(context.request.session.save).toHaveBeenCalled();
   expect(context.response.cookie).toHaveBeenCalledWith('tfs_language', 'pl', expect.objectContaining({ httpOnly: true, sameSite: 'lax' }));
+});
+
+test('nationality uses the saved country for legacy accounts and preserves an explicit opt-out', () => {
+  expect(User.nationality({ country: 'CZ' })).toBe('CZ');
+  expect(User.nationality({ country: 'N/A' })).toBe(NATIONALITY_NOT_DISCLOSED);
+  expect(User.nationality({ country: 'CZ', nationality: NATIONALITY_NOT_DISCLOSED })).toBe(NATIONALITY_NOT_DISCLOSED);
+});
+
+test.each(['DE', NATIONALITY_NOT_DISCLOSED])('saving nationality %s only updates nationality', async nationality => {
+  mocked(model.findUserById).mockResolvedValue({ country: 'CZ', language: 'cs' });
+  await updateUser(null, { nationality }, context);
+  expect(model.updateUserSettings).toHaveBeenCalledWith('user', { nationality }, context);
+  expect(context.response.cookie).not.toHaveBeenCalled();
+});
+
+test('unsupported nationality is rejected before changing the account', async () => {
+  await expect(updateUser(null, { nationality: 'invalid' }, context)).rejects.toThrow('Unsupported nationality');
+  expect(model.updateUserSettings).not.toHaveBeenCalled();
 });
 
 test('existing saved language is preserved even when country is missing', async () => {

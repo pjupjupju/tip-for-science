@@ -1,4 +1,7 @@
 {
+  "app.settings.menu.saveError": "Setelanmu tidak dapat disimpan. Coba lagi.",
+  "app.settings.menu.nationality.undisclosed": "Memilih untuk tidak mengungkapkan",
+  "app.settings.menu.nationality": "Kewarganegaraan",
   "app.home": "Beranda",
   "app.home.menu.dashboard": "Dasbor",
   "app.home.menu.logout": "Keluar",

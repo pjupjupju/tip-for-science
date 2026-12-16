@@ -1,5 +1,6 @@
 import { grey, pink } from '@mui/material/colors';
 import { createTheme } from '@mui/material/styles';
+import { gameLayoutStyles } from './components/commonStyleSheets/gameLayout';
 
 declare module '@mui/material/styles' {
   interface Palette {
@@ -33,7 +34,7 @@ export const tipForSciencePalette = {
 
 export const getColor = (colorId: string) => tipForSciencePalette[colorId];
 
-export const resetStyles = `
+const resetStyles = `
 body,
 html,
 #root {
@@ -67,6 +68,8 @@ text[dominant-baseline='text-before-edge'] {
   font-family: 'Courier New';
 }
 `;
+
+export const globalStyleRules = [resetStyles, gameLayoutStyles];
 
 export const muiTheme = createTheme({
   components: {

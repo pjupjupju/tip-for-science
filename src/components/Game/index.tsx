@@ -14,7 +14,6 @@ import { ScoreChart } from '../ScoreChart';
 import { getScore } from '../../helpers';
 import { FunFact } from './FunFact';
 import ScoreMessage from '../ScoreMessage';
-import '../gameLayout.css';
 
 export interface Settings {
   question: string;

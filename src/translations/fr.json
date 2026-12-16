@@ -142,5 +142,8 @@
   "app.questionnaire.completed": "Vous avez répondu à toutes les questions du questionnaire. Vous pouvez maintenant continuer à jouer ou revenir à l’écran principal.",
   "app.questionnaire.finished": "Terminé, il n’y a plus rien ici !",
   "app.questionnaire.send": "Envoyer",
+  "app.settings.menu.nationality": "Nationalité",
+  "app.settings.menu.nationality.undisclosed": "Je préfère ne pas répondre",
+  "app.settings.menu.saveError": "Impossible d’enregistrer tes paramètres. Réessaie.",
   "app.settings.menu.language": "Langue"
 }

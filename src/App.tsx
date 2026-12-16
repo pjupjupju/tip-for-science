@@ -18,7 +18,7 @@ import { ResetPassword } from './pages/ResetPassword';
 import { SignUp } from './pages/SignUp';
 import { Dashboard } from './pages/Dashboard';
 import { Page404 } from './pages/Page404';
-import { muiTheme, resetStyles } from './theme';
+import { globalStyleRules, muiTheme } from './theme';
 
 const AppLayout = () => {
   const { loading, data } = useQuery(AUTH_QUERY);
@@ -73,7 +73,7 @@ const AppLayout = () => {
   );
 };
 
-const globalStyles = <GlobalStyles styles={resetStyles} />;
+const globalStyles = <GlobalStyles styles={globalStyleRules} />;
 
 export const App = () => (
   <MuiThemeProvider theme={muiTheme}>

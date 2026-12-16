@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { GraphQLContext, UserTokenData } from '../context';
 import { createUser } from '../../model';
 import { JWT_SECRET } from '../../../config';
+import { getDefaultNationality } from '../../../helpers/nationality';
 import { SignInResultSource } from '../types';
 import { UserRole } from '../../model/types';
 import { detectLanguage } from '../../io/detectLanguage';
@@ -38,6 +39,7 @@ export async function signUp(
       role: UserRole.player,
       country,
       language,
+      nationality: getDefaultNationality(country),
     };
 
     const user = await createUser(newUser, context);

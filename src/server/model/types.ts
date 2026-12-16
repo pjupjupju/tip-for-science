@@ -33,6 +33,7 @@ export interface User {
   updatedAt: string;
   country?: string;
   language?: string;
+  nationality?: string;
 }
 
 export interface UserSettings {
@@ -42,6 +43,7 @@ export interface UserSettings {
   age?: number | void;
   country?: string;
   language?: string;
+  nationality?: string;
 }
 
 export type QuestionSettings = {

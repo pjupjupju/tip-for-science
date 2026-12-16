@@ -142,5 +142,8 @@
   "app.questionnaire.completed": "Je hebt alle vragen van de vragenlijst ingevuld. Je kunt nu verder spelen of teruggaan naar het hoofdscherm.",
   "app.questionnaire.finished": "Klaar! Hier is verder niets meer te doen.",
   "app.questionnaire.send": "Verzenden",
+  "app.settings.menu.nationality": "Nationaliteit",
+  "app.settings.menu.nationality.undisclosed": "Zeg ik liever niet",
+  "app.settings.menu.saveError": "Je instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
   "app.settings.menu.language": "Taal"
 }

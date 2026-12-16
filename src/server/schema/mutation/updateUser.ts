@@ -3,26 +3,26 @@ import { sign } from 'jsonwebtoken';
 import * as yup from 'yup';
 import { findAllLanguages, findUserById, updateUserSettings } from '../../model';
 import { JWT_SECRET } from '../../../config';
+import {
+  NATIONALITY_NOT_DISCLOSED,
+  nationalityCodes,
+} from '../../../helpers/nationality';
 import { GraphQLContext, UserTokenData } from '../context';
 import { setLanguageCookie } from '../../io/languageCookie';
 
-type ChangeSet = {
+type SettingsChanges = {
   email?: string;
-  password?: string;
   age?: number;
   gender?: string;
   language?: string;
+  nationality?: string;
 };
 
 export async function updateUser(
   parent: any,
-  changeSet: {
-    email?: string;
+  changeSet: SettingsChanges & {
     newPassword?: string;
     oldPassword?: string;
-    age?: number;
-    gender?: string;
-    language?: string;
   },
   context: GraphQLContext
 ) {
@@ -42,6 +42,13 @@ export async function updateUser(
       age: yup.number().optional(),
       gender: yup.string().optional(),
       language: yup.string().optional(),
+      nationality: yup
+        .string()
+        .oneOf(
+          [...nationalityCodes, NATIONALITY_NOT_DISCLOSED],
+          'Unsupported nationality.'
+        )
+        .optional(),
     })
     .required();
 
@@ -60,7 +67,7 @@ export async function updateUser(
     throw new yup.ValidationError('Nesprávné uživatelské heslo');
   }
 
-  let settings: ChangeSet = rest;
+  let settings: SettingsChanges & { password?: string } = rest;
 
   if (settings.language != null) {
     const languages = await findAllLanguages(context);

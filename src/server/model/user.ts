@@ -35,6 +35,7 @@ export async function createUser(
     role: UserRole;
     language: string;
     country: string;
+    nationality: string;
   },
   context: ModelContext
 ) {
@@ -61,6 +62,7 @@ export async function createUser(
     id,
     language: args.language,
     country: args.country,
+    nationality: args.nationality,
     lastQuestion: null,
     lastIpipQuestion: null,
     userskey: `USER#${id}`,

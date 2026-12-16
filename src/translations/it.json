@@ -142,5 +142,8 @@
   "app.questionnaire.completed": "Hai completato tutte le domande del questionario. Ora puoi continuare a giocare oppure tornare alla schermata principale.",
   "app.questionnaire.finished": "Finito, non c'è altro da fare qui!",
   "app.questionnaire.send": "Invia",
+  "app.settings.menu.nationality": "Nazionalità",
+  "app.settings.menu.nationality.undisclosed": "Preferisco non rispondere",
+  "app.settings.menu.saveError": "Impossibile salvare le impostazioni. Riprova.",
   "app.settings.menu.language": "Lingua"
 }
