@@ -2,8 +2,16 @@ export function generateQuestionBundle<T>(
   initialQuestionIds: T[],
   restAvailableQuestionIds: T[]
 ): T[] {
-  const intitialBundle = initialQuestionIds.sort(() => Math.random() - 0.5);
-  const restBundle = restAvailableQuestionIds.sort(() => Math.random() - 0.5);
+  const shuffle = (values: T[]) => {
+    const result = [...values];
 
-  return [...intitialBundle, ...restBundle];
+    for (let i = result.length - 1; i > 0; i--) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+      [result[i], result[randomIndex]] = [result[randomIndex], result[i]];
+    }
+
+    return result;
+  };
+
+  return [...shuffle(initialQuestionIds), ...shuffle(restAvailableQuestionIds)];
 }

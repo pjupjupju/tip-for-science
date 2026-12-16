@@ -5,7 +5,7 @@ import { Sql } from 'postgres';
 import { Request, Response } from 'express';
 import { verify } from 'jsonwebtoken';
 import { JWT_SECRET } from '../../config';
-import { RunCache, RunLock } from '../io';
+import { RunCache } from '../io';
 
 export interface UserTokenData {
   /** User ulid */
@@ -18,7 +18,6 @@ export interface GraphQLContext {
   request: Request;
   response: Response;
   runCache: RunCache;
-  runLock: RunLock;
   supabase: SupabaseClient;
   sql: Sql;
   user?: UserTokenData;
@@ -28,7 +27,6 @@ export interface GraphQLContext {
 interface ContextOptions {
   dynamo: DynamoDB.DocumentClient;
   runCache: RunCache;
-  runLock: RunLock;
   supabase: SupabaseClient;
   sql: Sql;
 }
@@ -36,7 +34,6 @@ interface ContextOptions {
 export function createContext({
   dynamo,
   runCache,
-  runLock,
   supabase,
   sql,
 }: ContextOptions): (apolloContext: ExpressContext) => Promise<GraphQLContext> {
@@ -67,7 +64,6 @@ export function createContext({
       request: apolloContext.req,
       response: apolloContext.res,
       runCache,
-      runLock,
       user,
     };
   };
