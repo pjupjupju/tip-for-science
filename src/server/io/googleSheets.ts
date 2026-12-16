@@ -32,22 +32,6 @@ async function getQuestionBatch(
       range: `${sheetName}!A1:L`,
     });
 
-    // Getting rowData - settings and data of all rows/cells
-    const {
-      data: {
-        sheets: [
-          {
-            data: [{ rowData }],
-          },
-        ],
-      },
-    }: any = await sheets.spreadsheets.get({
-      auth: googleJwt,
-      spreadsheetId,
-      ranges: [`${sheetName}!A1:L`],
-      includeGridData: true,
-    });
-
     // Slice only rows of questions
     const rows = response!.data!.values!.slice(1);
 
@@ -56,24 +40,30 @@ async function getQuestionBatch(
       return [];
     }
 
-    return rows.map((r, index) => ({
-      qIdInSheet: r[0],
-      question: r[1],
-      unit: r[3],
-      image: r[4],
-      fact: r[5],
-      correctAnswer: Number(r[2].replace(',', '.')),
-      timeLimit: isNaN(parseInt(r[6])) ? undefined : parseInt(r[6]),
-      isInit: r[7].toLowerCase() === 'true',
-    }));
+    return rows.map((r, index) => {
+      const correctAnswer = Number(r[2]?.replace(',', '.'));
+
+      if (!Number.isFinite(correctAnswer) || correctAnswer <= 0) {
+        throw new Error(
+          `Question row ${index + 2} requires a positive numeric correct answer.`
+        );
+      }
+
+      return {
+        qIdInSheet: r[0],
+        question: r[1],
+        unit: r[3],
+        image: r[4],
+        fact: r[5],
+        correctAnswer,
+        timeLimit: isNaN(parseInt(r[6])) ? undefined : parseInt(r[6]),
+        isInit: r[7].toLowerCase() === 'true',
+      };
+    });
   } catch (e) {
     console.error(e);
-    new Error(
-      'The Spreadsheet API returned an error. Check your arguments and try again.'
-    );
+    throw e;
   }
-
-  return [];
 }
 
 async function getTranslationBatch(

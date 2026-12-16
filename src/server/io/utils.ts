@@ -143,7 +143,7 @@ const applySelection = (
  * @param nPopSize   N – population size (8 / 12 / 16)
  * @param sCoeficient s – selection coeficient
  * @param start - relative start 1/3 or 3 with probability 50:50
- * @param startSd - standard deviation: c(0.05,0.1,0.2)
+ * @param startSd - log-scale population standard deviation: 0.1, 0.2, or 0.4
  * @param correct - correct answer
  * @returns array of numbers
  */
@@ -161,9 +161,13 @@ export const generateInitialGeneration = (
   if (N === 0) return [];
 
   // target on logarithmic scale: mu = log(start * correct)
-  if (start <= 0 || correct <= 0) {
-    // log would not work - return fallback filled with 1
-    return Array(N).fill(1);
+  if (
+    !Number.isFinite(start) ||
+    start <= 0 ||
+    !Number.isFinite(correct) ||
+    correct <= 0
+  ) {
+    throw new RangeError('Initial tips require a positive finite answer and start.');
   }
 
   const mu = Math.log(start * correct);

@@ -17,10 +17,9 @@ import {
   ModelContext,
   PostgresQuestion,
   PostgresQuestionWithRun,
-  PostgresTip,
   RunStrategy,
 } from './types';
-import { uploadCsvToS3, RunLock } from '../io';
+import { uploadCsvToS3 } from '../io';
 import { getInitialTips, getRunConfig } from '../io/utils';
 
 export async function exportTipData({ dynamo }: ModelContext): Promise<string> {
@@ -376,7 +375,7 @@ function logDist(t: number, correctAnswer: number) {
   return Math.abs(Math.log(t / correctAnswer));
 }
 
-function getNewPreviousTips(
+export function getNewPreviousTips(
   tips: number[],
   correctAnswer: number,
   { selectionPressure }: RunStrategy
@@ -385,8 +384,7 @@ function getNewPreviousTips(
   return tips
     .slice()
     .sort((a, b) => logDist(a, correctAnswer) - logDist(b, correctAnswer))
-    .slice(0, numTipsToRemove >= 1 ? -numTipsToRemove : tips.length)
-    .sort(() => Math.random() - 0.5);
+    .slice(0, tips.length - numTipsToRemove);
 }
 
 export async function createQuestionRun(
@@ -435,22 +433,6 @@ export async function createQuestionRun(
   return { ...params, ...data, settings: question.settings };
 }
 
-export async function getCurrentGenerationTips(
-  questionId: string,
-  runId: string,
-  generationNumber: number,
-  { supabase }: ModelContext
-): Promise<any | null> {
-  const { data } = await supabase
-    .from('tip')
-    .select()
-    .eq('question_id', questionId)
-    .eq('run_id', runId)
-    .eq('generation', generationNumber);
-
-  return data;
-}
-
 export async function createQuestionTip(
   {
     tipId,
@@ -481,24 +463,8 @@ export async function createQuestionTip(
     msElapsed: number;
     userId: string;
   },
-  context: ModelContext & { runLock: RunLock }
+  { sql }: Pick<ModelContext, 'sql'>
 ) {
-  const { runLock, sql } = context;
-  const currentTips = await getCurrentGenerationTips(
-    id,
-    runId,
-    generation,
-    context
-  );
-
-  const currentTipsWithAnswer = currentTips.filter(
-    (t: PostgresTip) =>
-      !['undefined', 'null'].includes(typeof t.tip) &&
-      t.tip !== 0 &&
-      t.answered !== false &&
-      t.knewAnswer !== true
-  );
-
   const now = new Date().toISOString();
 
   const params = {
@@ -511,7 +477,6 @@ export async function createQuestionTip(
     msElapsed,
     createdBy: userId,
     createdAt: now,
-    correctAnswer,
     timeLimit,
     knewAnswer,
     answered,
@@ -527,83 +492,90 @@ export async function createQuestionTip(
       )
     `;
 
-    // If we hit tips per generation threshold, start new generation by updating RUN
-    if (
-      answered !== false &&
-      knewAnswer !== true &&
-      currentTipsWithAnswer.length + 1 >= strategy.tipsPerGeneration &&
-      !runLock.getLock(`${runId}#${generation}`)
-    ) {
-      const [run] =
-        await t`select * from "run" r where r.id = ${runId} AND r.enabled = true`;
+    const submittedTipIsEligible =
+      tip !== 0 && answered !== false && knewAnswer !== true;
 
-      // We first check, whether RUN is still enabled and whether generation is still the same
-      if (run && run.generation === generation) {
-        // Lock current RUN#GEN to prevent creating multiple generations
-        // we release current generation when we create next generation in future
-        runLock.lock(`${runId}#${generation}`);
-
-        const allGenerationTips = [
-          ...currentTipsWithAnswer.map((t: PostgresTip) => t.tip),
-          ...(tip ? [tip] : []),
-        ];
-
-        // If we hit max generations, we disable this RUN
-        if (generation === strategy.maxGenerations) {
-          await t`update "run" r set enabled = false, updated_at = ${now} WHERE r.id = ${runId}`;
-
-          runLock.unlock(`${runId}#${generation - 1}`);
-          runLock.unlock(`${runId}#${generation}`);
-        } else {
-          // new generation and new previous tips
-          const newPreviousTips = getNewPreviousTips(
-            allGenerationTips,
-            correctAnswer,
-            strategy
-          );
-
-          await t`update "run" r set generation = ${
-            generation + 1
-          }, previous_tips = ${newPreviousTips} WHERE r.id = ${runId}`;
-
-          // save generation snapshot to the database
-          let generationRows = [];
-
-          if (generation === 1) {
-            const oldGenerationId = ulid();
-            generationRows = [
-              ...generationRows,
-              {
-                id: oldGenerationId,
-                runId,
-                generation,
-                previousTips,
-                createdAt: params.createdAt,
-              },
-            ];
-          }
-
-          const generationId = ulid();
-
-          generationRows = [
-            ...generationRows,
-            {
-              id: generationId,
-              runId,
-              generation: generation + 1,
-              previousTips: newPreviousTips,
-              createdAt: params.createdAt,
-            },
-          ];
-
-          await t`insert into "generation" ${sql(
-            decamelizeKeys(generationRows)
-          )}`;
-
-          runLock.unlock(`${runId}#${generation - 1}`);
-        }
-      }
+    if (!submittedTipIsEligible) {
+      return;
     }
+
+    // Serialize possible rollovers for this generation across all server processes.
+    const [run] = await t`
+      select * from "run" r
+      where r.id = ${runId}
+        and r.enabled = true
+        and r.generation = ${generation}
+      for update
+    `;
+
+    if (!run) {
+      return;
+    }
+
+    // Only the first N eligible tips can influence the next generation.
+    const generationTips = await t`
+      select tip from "tip"
+      where question_id = ${id}
+        and run_id = ${runId}
+        and generation = ${generation}
+        and tip is not null
+        and tip <> 0
+        and answered is not false
+        and knew_answer is not true
+      order by created_at asc, id asc
+      limit ${strategy.tipsPerGeneration}
+    `;
+
+    if (generationTips.length < strategy.tipsPerGeneration) {
+      return;
+    }
+
+    if (generation === strategy.maxGenerations) {
+      await t`
+        update "run" r
+        set enabled = false, updated_at = ${now}
+        where r.id = ${runId}
+          and r.enabled = true
+          and r.generation = ${generation}
+      `;
+      return;
+    }
+
+    const newPreviousTips = getNewPreviousTips(
+      generationTips.map(({ tip: generationTip }) => generationTip),
+      correctAnswer,
+      strategy
+    );
+
+    await t`
+      update "run" r
+      set generation = ${generation + 1},
+          previous_tips = ${newPreviousTips},
+          updated_at = ${now}
+      where r.id = ${runId}
+        and r.enabled = true
+        and r.generation = ${generation}
+    `;
+
+    const generationRows = [{
+      id: ulid(),
+      runId,
+      generation: generation + 1,
+      previousTips: newPreviousTips,
+      createdAt: params.createdAt,
+    }];
+
+    if (generation === 1) {
+      generationRows.unshift({
+        id: ulid(),
+        runId,
+        generation,
+        previousTips: run.previousTips,
+        createdAt: params.createdAt,
+      });
+    }
+
+    await t`insert into "generation" ${sql(decamelizeKeys(generationRows))}`;
   });
 }
 

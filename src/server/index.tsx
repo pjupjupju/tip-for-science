@@ -25,7 +25,6 @@ import { Document } from './Document';
 import {
   DynamoSessionStore,
   RunCache,
-  RunLock,
   runMigrations,
 } from './io';
 import { createContext, typeDefs, resolvers, schema } from './schema';
@@ -63,7 +62,6 @@ export async function createServer(): Promise<express.Application> {
   );
 
   const runCache = new RunCache(15, 5, { dynamo, sql, supabase });
-  const runLock = new RunLock();
 
   const staticDir =
     env === 'production'
@@ -71,7 +69,7 @@ export async function createServer(): Promise<express.Application> {
       : process.env.RAZZLE_PUBLIC_DIR;
 
   const app = new ApolloServer({
-    context: createContext({ dynamo, supabase, sql, runCache, runLock }),
+    context: createContext({ dynamo, supabase, sql, runCache }),
     debug: env !== 'production',
     playground: env !== 'production',
     formatError(error) {
@@ -160,7 +158,6 @@ export async function createServer(): Promise<express.Application> {
         supabase,
         sql,
         runCache,
-        runLock,
       });
       const context = await createApolloContext({ req, res: res as any });
       const client = new ApolloClient({
