@@ -58,16 +58,7 @@ const Slide10 = ({ handleNextStep, currentTip }: SlideProps) => {
             sx={tutorialText}
           >
             {' '}
-            {questionScore === 0 && <ScoreMessage question="Slide10" scoreType="score.zero" />}
-            {questionScore !== null &&
-              questionScore > 0 &&
-              questionScore < 40 && <ScoreMessage question="Slide10" scoreType="score.low" />}
-            {questionScore !== null &&
-              questionScore >= 40 &&
-              questionScore < 80 && <ScoreMessage question="Slide10" scoreType="score.high" />}
-            {questionScore !== null &&
-              questionScore >= 80 &&
-              questionScore < 95 && <ScoreMessage question="Slide10" scoreType="score.top" />}
+            <ScoreMessage question="Slide10" score={questionScore} />
           </Typography>
         </Typography>
       </TutorialHeader>

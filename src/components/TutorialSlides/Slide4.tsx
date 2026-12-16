@@ -44,16 +44,7 @@ const Slide4 = ({ handleNextStep, currentTip }: SlideProps) => {
             color="text.secondary"
             fontSize={headingFontSizes}
           >
-            {questionScore === 0 && <ScoreMessage question="Slide4" scoreType="score.zero" />}
-            {questionScore !== null &&
-              questionScore > 0 &&
-              questionScore < 40 && <ScoreMessage question="Slide4" scoreType="score.low" />}
-            {questionScore !== null &&
-              questionScore >= 40 &&
-              questionScore < 80 && <ScoreMessage question="Slide4" scoreType="score.high" />}
-            {questionScore !== null &&
-              questionScore >= 80 &&
-              questionScore < 95 && <ScoreMessage question="Slide4" scoreType="score.top" />}
+            <ScoreMessage question="Slide4" score={questionScore} />
           </Typography>
         </Typography>
       </TutorialHeader>

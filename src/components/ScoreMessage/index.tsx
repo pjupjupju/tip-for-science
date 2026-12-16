@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
+import { isTooClose } from '../../helpers/gameLogic';
 
 const types = {
+  'score.near': 3,
   'score.top': 6,
   'score.high': 5,
   'score.low': 5,
@@ -9,6 +11,19 @@ const types = {
 };
 
 const messages = defineMessages({
+  'score.near.0': {
+    id: 'score.near.0',
+    defaultMessage: 'So precise, even the calculator broke a sweat. 🧮',
+  },
+  'score.near.1': {
+    id: 'score.near.1',
+    defaultMessage:
+      'Statisticians are applauding. And already calculating the odds. 👏',
+  },
+  'score.near.2': {
+    id: 'score.near.2',
+    defaultMessage: 'The crystal ball wants to know how you do it. 🔮',
+  },
   'score.top.0': { id: 'score.top.0', defaultMessage: 'Wow! 🥳' },
   'score.top.1': {
     id: 'score.top.1',
@@ -63,9 +78,17 @@ const messages = defineMessages({
 });
 
 interface ScoreMessageProps {
-  scoreType: keyof typeof types;
+  score: number | null;
   question: string;
 }
+
+const getScoreType = (score: number | null): keyof typeof types | undefined => {
+  if (score === null || !Number.isFinite(score) || score < 0) return undefined;
+  if (score === 0) return 'score.zero';
+  if (score < 40) return 'score.low';
+  if (score < 80) return 'score.high';
+  return isTooClose(score) ? 'score.near' : 'score.top';
+};
 
 const getRandomScoreId = (
   scoreType: keyof typeof types
@@ -74,10 +97,11 @@ const getRandomScoreId = (
   return `${scoreType}.${randomIndex}` as keyof typeof messages;
 };
 
-const ScoreMessage = ({ scoreType, question }: ScoreMessageProps) => {
+const ScoreMessage = ({ score, question }: ScoreMessageProps) => {
   const intl = useIntl();
+  const scoreType = getScoreType(score);
   const message = useMemo(
-    () => intl.formatMessage(messages[getRandomScoreId(scoreType)]),
+    () => scoreType && intl.formatMessage(messages[getRandomScoreId(scoreType)]),
     [scoreType, question, intl]
   );
   return <>{message}</>;

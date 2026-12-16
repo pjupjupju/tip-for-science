@@ -11,7 +11,7 @@ import { PreviousTips } from './PreviousTips';
 import { Container, containerXpadding } from '../Container';
 import { TipInputRow } from '../TipInputRow';
 import { ScoreChart } from '../ScoreChart';
-import { getScore } from '../../helpers';
+import { getScore, isTooClose } from '../../helpers/gameLogic';
 import { FunFact } from './FunFact';
 import ScoreMessage from '../ScoreMessage';
 
@@ -67,8 +67,6 @@ const homeButtonStyles = {
   borderRadius: { xs: 0, sm: 1 },
 };
 const continueButtonStyles = { flex: 5, borderRadius: { xs: 0, sm: 1 } };
-
-const isTooClose = (score: number): boolean => score >= 95;
 
 const Game = ({
   settings: {
@@ -292,27 +290,7 @@ const Game = ({
                   fontSize={scoreMessageFontSizes}
                   mb={3}
                 >
-                  {questionScore === 0 && (
-                    <ScoreMessage question={question} scoreType="score.zero" />
-                  )}
-                  {questionScore !== null &&
-                    questionScore > 0 &&
-                    questionScore < 40 && (
-                      <ScoreMessage question={question} scoreType="score.low" />
-                    )}
-                  {questionScore !== null &&
-                    questionScore >= 40 &&
-                    questionScore < 80 && (
-                      <ScoreMessage
-                        question={question}
-                        scoreType="score.high"
-                      />
-                    )}
-                  {questionScore !== null &&
-                    questionScore >= 80 &&
-                    questionScore < 95 && (
-                      <ScoreMessage question={question} scoreType="score.top" />
-                    )}
+                  <ScoreMessage question={question} score={questionScore} />
                 </Typography>
                 <FunFact correctAnswer={correctAnswer} fact={fact} />
               </Stack>

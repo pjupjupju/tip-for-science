@@ -15,4 +15,6 @@ const getScore = (currentTip: number, correctAnswer: number): number => {
   );
 };
 
-export { getScore };
+const isTooClose = (score: number): boolean => score >= 95;
+
+export { getScore, isTooClose };

@@ -639,6 +639,15 @@
   "score.low.4": {
     "defaultMessage": "Like... yeah, but not quite"
   },
+  "score.near.0": {
+    "defaultMessage": "So precise, even the calculator broke a sweat. 🧮"
+  },
+  "score.near.1": {
+    "defaultMessage": "Statisticians are applauding. And already calculating the odds. 👏"
+  },
+  "score.near.2": {
+    "defaultMessage": "The crystal ball wants to know how you do it. 🔮"
+  },
   "score.top.0": {
     "defaultMessage": "Wow! 🥳"
   },
